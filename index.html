@@ -324,6 +324,7 @@ nav .links a[aria-current]{color:var(--ink);font-weight:700}
 /* ---------- Upcoming releases bar (expandable) ---------- */
 .upbar{margin:0 0 4px}
 .upbar[hidden]{display:none}
+.up-list:not([hidden]){min-height:calc(100vh - 52px);min-height:calc(100svh - 52px)} /* open Radar fills the screen, so a filtered short list doesn't reveal the page below */
 .up-tg{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;width:100%;background:var(--ink);color:var(--paper);padding:11px 14px}
 .up-tg:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .up-tg .lbl{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:#e7d9a8}
