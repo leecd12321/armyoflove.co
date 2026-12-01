@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#161616">
+<meta name="theme-color" content="#f1ece3">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Courier+Prime&family=EB+Garamond:ital@0;1&family=Source+Serif+4:wght@400&display=swap">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -454,6 +454,8 @@ nav .links a[aria-current]{color:var(--ink);font-weight:700}
 .ib.va{background:#eee5d6;border-color:#8c7c64}
 .ib.ambient{background:#e2eadf;border-color:#6c8769}
 .ib.downtempo{background:#E2E9ED;border-color:#566B78}
+.ib.minimal-with-fries{border:0;background:none}
+.ib.minimal-with-fries svg{width:26px;height:26px;stroke:none}
 .ib.techno{background:#e9e9e7;border-color:#2e2d2b;width:auto;border-radius:13px;padding:0 9px 0 6px;gap:5px}
 .ib.techno svg{width:17px;height:17px}
 .ib.techno .lbl{display:flex;flex-direction:column;align-items:flex-start;font:700 9.5px/.92 var(--sans);letter-spacing:.01em;text-transform:none}
@@ -701,15 +703,16 @@ const shortDate=d=>dayOf(d).toLocaleDateString("en-US",{weekday:"short",month:"s
 const LINK_ORDER={BANDCAMP:0,WEBSITE:0,SPOTIFY:1};
 const relLinks=(links,out)=>(links||[]).filter(l=>!(out&&l[0]==="CRATES")).map((l,i)=>[l,i]).sort((a,b)=>((LINK_ORDER[a[0][0]]??9)-(LINK_ORDER[b[0][0]]??9))||a[1]-b[1]).map(x=>x[0]);
 const paras=t=>t.split(/\n\s*\n/).map(p=>`<p class="blurb">${esc(p.trim())}</p>`).join("");
-// Icon badges: album, various artists, ambient, downtempo, techno leaning (EPs get none)
+// Icon badges: album, various artists, ambient, downtempo, minimal with fries, techno leaning (EPs get none)
 const IB={album:["Album",'<circle cx="7" cy="7" r="5.75"/><circle cx="7" cy="7" r="1.4"/>'],
  va:["Various artists",'<circle cx="5" cy="4.6" r="2.1"/><path d="M1.2 12.4c0-2.3 1.7-4.2 3.8-4.2s3.8 1.9 3.8 4.2"/><circle cx="10.2" cy="5.4" r="1.7"/><path d="M9.1 8.8c.35-.2.7-.3 1.1-.3 1.6 0 2.7 1.6 2.7 3.9"/>'],
  ambient:["Ambient",'<path d="M1.3 5.6c1.9-1.9 3.8-1.9 5.7 0s3.8 1.9 5.7 0"/><path d="M1.3 9.4c1.9-1.9 3.8-1.9 5.7 0s3.8 1.9 5.7 0"/>'],
  downtempo:["Downtempo",'<g fill="#566B78" stroke="none"><path d="M.5 9.1A5.15 6.3 0 0 1 10.8 9.1Z"/><circle cx="11.85" cy="6.35" r="1.75"/><rect x="2.1" y="9.35" width="2.7" height="2.1" rx="1.05"/><rect x="6.6" y="9.35" width="2.7" height="2.1" rx="1.05"/></g>'],
+ "minimal-with-fries":["Minimal with Fries",'<circle cx="26" cy="26" r="25" fill="#F8E3D5" stroke="#B77B63" stroke-width="2"/><g fill="none" stroke="#191715" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 28 15.2 19.7 19.1 18.7 22 28M23.2 28V16.8h5V28M29.3 28l2.8-9 4 1-2.1 8"/><path d="M15.5 28h20.7l-3.3 11.2a1.3 1.3 0 0 1-1.25.9H20a1.3 1.3 0 0 1-1.25-.9Z"/></g><path fill="#191715" d="M36.8 10.5c.5 2.2 1.4 3.1 3.6 3.6-2.2.5-3.1 1.4-3.6 3.6-.5-2.2-1.4-3.1-3.6-3.6 2.2-.5 3.1-1.4 3.6-3.6Z"/>',"0 0 52 52"],
  techno:["Techno leaning",'<rect x="1" y="1" width="5.1" height="5.1" rx="1.3"/><rect x="7.9" y="1" width="5.1" height="5.1" rx="1.3"/><rect x="1" y="7.9" width="5.1" height="5.1" rx="1.3" fill="currentColor"/><rect x="7.9" y="7.9" width="5.1" height="5.1" rx="1.3"/>']};
-const ib=k=>`<span class="ib ${k}" data-k="${k}" tabindex="0" aria-label="${IB[k][0]}"><svg viewBox="0 0 14 14" aria-hidden="true">${IB[k][1]}</svg>${k==="album"?'<span class="lbl" aria-hidden="true">Album</span>':k==="techno"?'<span class="lbl" aria-hidden="true"><span>techno</span><span>leaning</span></span>':""}<span class="tip" aria-hidden="true">${IB[k][0]}</span></span>`;
+const ib=k=>`<span class="ib ${k}" data-k="${k}" tabindex="0" aria-label="${IB[k][0]}"><svg viewBox="${IB[k][2]||"0 0 14 14"}" aria-hidden="true">${IB[k][1]}</svg>${k==="album"?'<span class="lbl" aria-hidden="true">Album</span>':k==="techno"?'<span class="lbl" aria-hidden="true"><span>techno</span><span>leaning</span></span>':""}<span class="tip" aria-hidden="true">${IB[k][0]}</span></span>`;
 const typeBadges=r=>(r.type==="ALBUM"?ib("album"):"")+(r.techno===true?ib("techno"):"")+((r.va||r.artist==="VA")?ib("va"):"");
-const ambientBadge=r=>(r.ambient===true?ib("ambient"):"")+(r.downtempo===true?ib("downtempo"):"");
+const ambientBadge=r=>(r.ambient===true?ib("ambient"):"")+(r.downtempo===true?ib("downtempo"):"")+(r.minimal===true?ib("minimal-with-fries"):"");
 // Touch: tap shows the label, tap anywhere else hides it
 document.addEventListener("pointerdown",e=>{const t=e.target.closest&&e.target.closest(".ib");document.querySelectorAll(".ib.open").forEach(b=>{if(b!==t)b.classList.remove("open")});if(t)t._pt=e.pointerType},true);
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".ib");if(!t||t.dataset.f)return;if(t._pt&&t._pt!=="mouse")t.classList.toggle("open")});
@@ -787,7 +790,7 @@ function wireMore(art){
   const dfull=d=>dayOf(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}).toUpperCase();
   const superB=r=>r.superProject?`<span class="super-badge" data-tip="FIRE PROJECT" aria-label="Fire project">★</span>`:"";
   const dbDrawer=(r,i)=>`<div class="db-drawer" id="db-${i}" hidden><div class="db-head"><span>▣ ADDED TO THE DATABASS</span><button type="button" class="db-all">SEE ALL DATABASS TRACKS →</button></div><ol class="db-list">${r.tracks.map(t=>`<li><span class="db-name">${esc(t)}</span>${tst(r,t)?`<button type="button" class="db-play" data-v="${tst(r,t)}">▶ TASTER</button>`:""}<div class="db-vid" hidden></div></li>`).join("")}</ol></div>`;
-  const RM={};let n=0;const row=r=>{const i=n++;r._i=i;RM[i]=r;const f=[r.type==="ALBUM"&&"album",(r.va||r.artist==="VA")&&"va",r.ambient&&"ambient",r.downtempo&&"downtempo",r.techno&&"techno",(r.tracks&&r.tracks.length)&&"databass",r.superProject&&"super"].filter(Boolean).join(" ");return `<div class="up-row" data-i="${i}" data-f="${f}"><img src="${r.img}" alt="${esc(r.title)} cover" loading="lazy"><div class="tx"><div class="tl"><div class="t">${r.noArtist?"":esc(r.artist)+" – "}${esc(r.title)}</div>${r.label?`<div class="lab">on <span class="lbn">${esc(r.label)}</span></div>`:""}</div><div class="d">${dd(r.releaseDate)} ${st(r)} ${superB(r)}${typeBadges(r)}${ambientBadge(r)}${r.taster?`<button type="button" class="tst-badge" data-tv="${r.taster}" aria-expanded="false" title="Watch my taster">▶ TASTER</button>`:""}</div></div>
+  const RM={};let n=0;const row=r=>{const i=n++;r._i=i;RM[i]=r;const f=[r.type==="ALBUM"&&"album",(r.va||r.artist==="VA")&&"va",r.ambient&&"ambient",r.downtempo&&"downtempo",r.minimal&&"minimal-with-fries",r.techno&&"techno",(r.tracks&&r.tracks.length)&&"databass",r.superProject&&"super"].filter(Boolean).join(" ");return `<div class="up-row" data-i="${i}" data-f="${f}"><img src="${r.img}" alt="${esc(r.title)} cover" loading="lazy"><div class="tx"><div class="tl"><div class="t">${r.noArtist?"":esc(r.artist)+" – "}${esc(r.title)}</div>${r.label?`<div class="lab">on <span class="lbn">${esc(r.label)}</span></div>`:""}</div><div class="d">${dd(r.releaseDate)} ${st(r)} ${superB(r)}${typeBadges(r)}${ambientBadge(r)}${r.taster?`<button type="button" class="tst-badge" data-tv="${r.taster}" aria-expanded="false" title="Watch my taster">▶ TASTER</button>`:""}</div></div>
     <div class="up-links">${relLinks(r.links,r.diff<=0).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}${r.diff>0?`<button type="button" data-rm>REMIND ME →</button>`:""}</div>
     ${r.taster?`<div class="tst-vid" hidden></div>`:""}
     ${r.diff>0?`<form class="up-form" hidden novalidate><div class="r-row"><input type="email" id="up-email-${i}" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Your email" required><button class="r-go" type="submit" aria-label="Remind me">→</button></div><p class="r-msg" aria-live="polite">One email the morning of ${dd(r.releaseDate)}. Nothing else.</p></form>`:""}</div>`};
@@ -1061,6 +1064,30 @@ html.on-fri,html.on-fri body{overflow:hidden}
 .fri .f-vid+h1{margin-top:24px}
 .fri.dark .f-vid{border:0}
 .fri.dark .f-top img{filter:invert(1) sepia(.15) brightness(1.55)}
+.fri.paper{background:var(--paper)}
+.fri.paper .f-hero{background:transparent;color:var(--ink);padding:0}
+.fri.paper .f-eb{font-family:var(--mono);font-size:11px;letter-spacing:.07em;color:var(--muted);margin:10px 0 12px}
+.fri.paper .f-eb b{color:var(--ink);font-weight:700}
+.fri.paper h1{font-family:var(--sans);font-weight:700;font-size:clamp(32px,6.4vw,50px);letter-spacing:-.025em;word-spacing:0;line-height:1.02;margin:0;color:var(--ink)}
+.fri.paper .f-by{margin:8px 0 18px;font-size:15.5px;color:var(--muted)}
+.fri.paper .f-vid{border:1px solid var(--ink)}
+.fri.paper .f-note{font-family:var(--type);font-size:15.5px;line-height:1.65;margin:20px 0 0;max-width:680px}
+.fri.paper .f-btns{margin:20px 0 0;gap:8px}
+.fri.paper .f-btns a{background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:10px 13px;letter-spacing:.05em}
+.fri.paper .f-btns a+a{background:transparent;color:var(--ink)}
+.fri.paper .f-btns a:hover{background:var(--ink);color:var(--paper)}
+.entry.fri-inline.paper .f-in{padding-top:46px}
+.fri.paper h1+.f-vid{margin-top:18px}
+.fri.paper .f-pl{background:var(--card);color:var(--ink);outline:1px solid var(--ink);outline-offset:-1px}
+.fri.paper .f-pl *{color:inherit}
+.fri.paper .f-pl img{border-color:var(--rule)}
+.fri .f-poster{position:absolute;inset:0;overflow:hidden;background:#111;pointer-events:none;transition:opacity .4s;z-index:1}
+.fri .f-poster .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(24px) brightness(.55)}
+.fri .f-poster img{position:absolute;top:0;left:50%;height:100%;width:auto;aspect-ratio:1/1;transform:translateX(-50%);object-fit:cover}
+.fri .f-poster.gone{opacity:0}
+.fri .f-poster .pp{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(232,225,213,.92)}
+.fri .f-poster .pp::after{content:"";position:absolute;left:27px;top:21px;border-left:20px solid #161616;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.fri .f-play{z-index:2}
 .entry.fri-inline{position:relative;inset:auto;z-index:auto;overflow:visible;transition:none;display:block;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:0;border-top:0;gap:0}
 .entry.fri-inline .f-in{padding:36px 16px 44px}
 .entry.fri-inline.dark::after{content:"";position:absolute;left:0;right:0;bottom:-220px;height:220px;background:linear-gradient(#161616,rgba(22,22,22,.55) 45%,rgba(22,22,22,0));pointer-events:none;z-index:1}
@@ -1096,10 +1123,11 @@ html.on-fri,html.on-fri body{overflow:hidden}
     ${bc||sp?`<div class="f-links">${bc?`<a class="f-bc" href="${e(bc)}" target="_blank" rel="noopener">BANDCAMP</a>`:""}${sp?`<a href="${e(sp)}" target="_blank" rel="noopener">SPOTIFY</a>`:""}</div>`:""}</div>`};
   const inner=`
     <div class="f-hero">
-      <div class="f-vid"><img src="https://i.ytimg.com/vi/${e(F.yt)}/maxresdefault.jpg" alt=""><button class="f-play" type="button" aria-label="Play ${e(F.artist)} – ${e(F.title)}"><span>▶ PLAY</span></button></div>
-      ${kick?`<div class="f-k">${e(kick)}</div>`:""}
-      <h1>${e(F.heading||(F.artist+" – "+F.title))}</h1>
-      ${F.sub?`<div class="f-lab">${e(String(F.sub).toUpperCase())}</div>`:""}
+      ${F.theme==="paper"?`<div class="f-eb"><b>${e(F.kicker||"DAILY DOSE")}</b> · ${e(new Date(F.date+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}).toUpperCase())}</div><h1>${e(F.heading||(F.artist+" – "+F.title))}</h1>${F.sub?`<p class="f-by">${e(F.sub)}</p>`:""}`:""}
+      <div class="f-vid"><img src="https://i.ytimg.com/vi/${e(F.yt)}/maxresdefault.jpg" alt="">${F.art?`<div class="f-poster" aria-hidden="true"><div class="bg" style="background-image:url('${e(F.art)}')"></div><img src="${e(F.art)}" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;const u=this.src.split('/image_size/')[0]+'/image_size/500x500/'+this.src.split('/').pop();this.src=u;this.previousElementSibling.style.backgroundImage='url('+u+')'}">${touch?`<span class="pp"></span>`:""}</div>`:""}<button class="f-play" type="button" aria-label="Play ${e(F.artist)} – ${e(F.title)}"><span>▶ PLAY</span></button></div>
+      ${F.theme!=="paper"&&kick?`<div class="f-k">${e(kick)}</div>`:""}
+      ${F.theme!=="paper"?`<h1>${e(F.heading||(F.artist+" – "+F.title))}</h1>`:""}
+      ${F.theme!=="paper"&&F.sub?`<div class="f-lab">${e(String(F.sub).toUpperCase())}</div>`:""}
       <div class="f-note">${F.body.split(/\n\n/).map(t=>`<p>${e(t).replace(/\n/g,"<br>")}</p>`).join("")}</div>
       ${(F.links||[]).length?`<div class="f-btns">${F.links.map(([n,u])=>`<a href="${e(u)}" target="_blank" rel="noopener">${e(n)} ↗</a>`).join("")}</div>`:""}
       ${F.also?`<div class="f-also"><div class="f-k">${e(F.also.kicker||"ALSO ON THE EP")}</div><div class="f-at">${e(F.also.title)}</div><div class="f-v2"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(F.also.yt)}?rel=0&playsinline=1&modestbranding=1" title="${e(F.also.title)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>`:""}
@@ -1111,7 +1139,8 @@ html.on-fri,html.on-fri body{overflow:hidden}
   const yt=a=>`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(F.yt)}?rel=0&playsinline=1&modestbranding=1&cc_load_policy=0${a?"&autoplay=1":""}" title="${e(F.artist)} – ${e(F.title)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   const wire=root=>{
     const th=root.querySelector(".f-vid img");if(th)th.addEventListener("load",()=>{if(th.naturalWidth<=120)th.src=`https://i.ytimg.com/vi/${F.yt}/hqdefault.jpg`});
-    if(touch)root.querySelector(".f-vid").innerHTML=yt(false); // phones: YouTube's own play button = one tap
+    if(touch){const v=root.querySelector(".f-vid"),art=v.querySelector(".f-poster");v.innerHTML=yt(false)+(art?art.outerHTML:""); // phones: YouTube's own play button = one tap (artwork sits on top, taps pass through)
+      const a2=v.querySelector(".f-poster");if(a2){const off=()=>{a2.classList.add("gone")};window.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement&&v.contains(document.activeElement))off()},0))}}
     else root.querySelector(".f-play").addEventListener("click",()=>{root.querySelector(".f-vid").innerHTML=yt(true)});
     const sh=root.querySelector(".f-shelf");
     root.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>sh.scrollBy({left:(+b.dataset.s)*sh.clientWidth*0.9,behavior:"smooth"})));
@@ -1120,13 +1149,13 @@ html.on-fri,html.on-fri body{overflow:hidden}
   };
   // every live dose is a post on the timeline (newest first, right under the Radar bar); the current one is on top
   const upb=document.getElementById("upcoming");
-  if(upb){let after=upb;[F0,...live.filter(x=>x!==F0)].forEach(x=>{const m=make(x);const art=document.createElement("article");art.className="entry fri fri-inline"+(x.theme==="dark"?" dark":"");art.id="dose-"+x.date;art.innerHTML=`<div class="f-in">${m.inner}</div>`;after.after(art);after=art;m.wire(art)})}
+  if(upb){let after=upb;[F0,...live.filter(x=>x!==F0)].forEach(x=>{const m=make(x);const art=document.createElement("article");art.className="entry fri fri-inline"+(x.theme==="dark"?" dark":x.theme==="paper"?" paper":"");art.id="dose-"+x.date;art.innerHTML=`<div class="f-in">${m.inner}</div>`;after.after(art);after=art;m.wire(art)})}
   const {F,inner,wire}=make(F0);
-  if(deep)return;
+  if(deep||(typeof FRONT_DOOR!=="undefined"&&!FRONT_DOOR))return; // FRONT_DOOR=false in releases.js: homepage = main timeline
   window.AOL_DOOR=true;
   const d=document.createElement("div");d.className="fri";d.setAttribute("role","dialog");d.setAttribute("aria-label",F.artist+" – "+F.title);
   if(F.bg)d.classList.add("has-bg");
-  if(F.theme==="dark")d.classList.add("dark");
+  if(F.theme==="dark")d.classList.add("dark");if(F.theme==="paper")d.classList.add("paper");
   d.innerHTML=`${F.bg?`<div class="f-bgl" aria-hidden="true"><div class="ph" style="background-image:url('${e(F.bg)}')"></div><div class="vl"></div><div class="gr"></div></div>`:""}<div class="f-in">
     <div class="f-top"><img src="army-of-love-wordmark.png" alt="Army of Love" width="640" height="135"><button class="f-skip" type="button">ENTER →</button></div>
 ${inner}
@@ -1143,6 +1172,7 @@ ${inner}
 <script>
 (function(){
   if(window.AOL_DOOR)return; // a Daily Dose door is showing
+  if(typeof FRONT_DOOR!=="undefined"&&!FRONT_DOOR)return; // homepage = main timeline
   if(typeof STAGE==="undefined"||!STAGE||typeof POSTS==="undefined")return;
   const p=POSTS.find(x=>x.id===STAGE.post);if(!p)return;
   if(/[?&]enter\b/.test(location.search)||location.hash||/^\/radar\/?$/.test(location.pathname))return; // deep links skip the stage
