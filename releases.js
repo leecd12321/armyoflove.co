@@ -1,6 +1,8 @@
 // Army of Love · Radar archive data
 // Set ambient:true on any release or daily post to show the AMBIENT badge.
 // techno:true = TECHNO LEANING badge.
+// minimal:true = Minimal with Fries badge (slug minimal-with-fries): minimal house with a little spice.
+// downtempo:true = DOWNTEMPO badge.
 // superProject:true = SUPER PROJECT badge (black circle, gold star).
 // DATABASS: tracks:[...] = tracks Leefer added to the DATABASS; tasters:{"Track name":"YouTubeID"} = his taster video for that track.
 // One entry per release. Artists (A) and labels (L) are shared, so each is written once
@@ -156,6 +158,25 @@ const UPCOMING=[
  {mention:true,title:"Va Urma",artist:"Auxentiu",label:"brosh",type:"SINGLE",count:2,releaseDate:"2026-11-28",dateAdded:"2026-11-29",
   img:"https://f4.bcbits.com/img/a2810145207_10.jpg",
   links:[["BANDCAMP","https://brosh.bandcamp.com/album/va-urma"]]},
+ {mention:true,va:true,title:"Winter I",artist:"VA",label:"Hidden Dimension",type:"COMPILATION",count:7,releaseDate:"2026-12-21",dateAdded:"2026-11-30",
+  img:"https://geo-media.beatport.com/image_size/500x500/101c28dc-bfe5-4f07-a3b9-f1a435bd549c.jpg",
+  links:[["CRATES","https://crates.co/release/winter-i/7704611"]]},
+ {mention:true,downtempo:true,title:"Black holes, Blue sky",artist:"Amaru",label:"Serafin Audio Imprint",type:"EP",count:4,releaseDate:"2026-12-11",dateAdded:"2026-11-30",
+  img:"https://geo-media.beatport.com/image_size/500x500/ca8f8d2b-792c-4c75-abb6-3c8e76ee504c.jpg",
+  links:[["CRATES","https://crates.co/release/black-holes-blue-sky/7676045"]]},
+ // Flagship Store Culture III: features AVEM ("Southbound"), one of our favorite producers
+ {mention:true,va:true,title:"Flagship Store Culture III",artist:"VA",label:"Klinika Musik",type:"COMPILATION",count:4,releaseDate:"2026-12-11",dateAdded:"2026-11-30",
+  img:"https://geo-media.beatport.com/image_size/500x500/31ece7b7-579f-400a-ade5-9bddabcc36ec.jpg",
+  links:[["CRATES","https://crates.co/release/flagship-store-culture-iii/7735368"]]},
+ {mention:true,minimal:true,title:"Troubles",artist:"Juan Phillips",label:"Dias De Campo Records",type:"EP",count:3,releaseDate:"2026-12-10",dateAdded:"2026-11-30",
+  img:"https://geo-media.beatport.com/image_size/500x500/3f956ba2-4388-4659-96ed-66d83e199acb.jpg",
+  links:[["CRATES","https://crates.co/release/troubles/7770349"]]},
+ {mention:true,title:"Game",artist:"Ten Walls",label:"Runemark Records",type:"ALBUM",count:10,releaseDate:"2026-12-04",dateAdded:"2026-11-30",
+  img:"https://geo-media.beatport.com/image_size/500x500/a280e27b-d7c3-4283-a09f-cb07e85bb137.jpg",
+  links:[["CRATES","https://crates.co/release/game/7762048"]]},
+ {mention:true,title:"Solstice",artist:"David Glenn",label:"Oslated",type:"EP",count:6,releaseDate:"2026-12-01",dateAdded:"2026-11-30",
+  img:"https://geo-media.beatport.com/image_size/500x500/ad905fff-1d35-4be2-9df4-d721d48f6583.jpg",
+  links:[["CRATES","https://crates.co/release/solstice/7690814"]]},
  {mention:true,title:"Dreaming",artist:"Hidden Spheres",label:"Smallville Records",type:"EP",count:4,releaseDate:"2026-12-04",dateAdded:"2026-11-23",
   img:"https://geo-media.beatport.com/image_size/500x500/8febf8ef-8f9b-4c5e-bf70-821f95719591.jpg",
   links:[["CRATES","https://crates.co/release/dreaming/7674775"]]},
@@ -177,6 +198,10 @@ const UPCOMING=[
  {mention:true,rank:8,title:"Rare Ocassion",artist:"Lis Sarroca",label:"Rawax",type:"EP",count:4,releaseDate:"2026-11-20",dateAdded:"2026-11-14",
   img:"https://geo-media.beatport.com/image_size/500x500/f7fa1d36-e53a-44b3-8d7e-57cc92a27cb9.jpg",
   links:[["CRATES","https://crates.co/release/rare-ocassion/7699631"],["SPOTIFY","https://open.spotify.com/album/4tbq5S2TOUDAY1HeqP6tTR"],["BANDCAMP","https://dbh-music.bandcamp.com/album/rawax030ltd"]]},
+ // bcOnly:true = not on Beatport/Crates or Spotify; shows a BANDCAMP ONLY tag beside the link
+ {mention:true,bcOnly:true,title:"Cartography",artist:"Cottonmouthkillah",label:"brosh",type:"ALBUM",count:10,releaseDate:"2026-11-15",dateAdded:"2026-11-16",
+  img:"https://f4.bcbits.com/img/a1397146117_10.jpg",
+  links:[["BANDCAMP","https://brosh.bandcamp.com/album/cartography"]]},
  // noArtist:true = show only the title on the Radar (when the title already names the artist)
  // taster:"YouTubeID" = Leefer's taster video for the release (▶ TASTER pill on the Radar row)
  {mention:true,title:"Greetings Earthlings",artist:"Rebūke",label:"ERA",type:"SINGLE",releaseDate:"2026-11-20",dateAdded:"2026-11-11",taster:"cxxYFC4CyeQ",
@@ -326,8 +351,9 @@ const NMF=[
 // Daily posts (one track or release, scheduled by date). The newest post dated today or earlier
 // sits at the top of the homepage. "plays" = how many times Leefer has gone back to it (4+ badge).
 // Front-door stage: shows this post full-screen on entry, then "ENTER ARMY OF LOVE". Delete STAGE to turn it off.
-const FRIDAY={"date":"2026-11-27","yt":"T8T54tYk2fU","kicker":"","heading":"Friday Releases, Nov 27","artist":"Red Axes","title":"Eko","sub":"","theme":"dark","shelf":true,"playlist":"https://open.spotify.com/playlist/4XHIWAkY2OPglDJkUmSBRC","playlistText":"All projects available here.\nSort by recently added.","body":"Researching Friday's releases while I prepare dinner.\n\nRed Axes EP is at the top of my list and I connected with 2 of the 4 tracks, fire release.\n\nShout out to all the artists and record labels, we love you!\n\nBelow you can see an overview of other projects released today. It will take me some time to sit with all the new releases.\n\n\n\nHappy Friday everyone... we don't know how many more Fridays we'll get."}; // Friday front door (temporary homepage). Remove this line to bring back the Ambient Stage.
-const DOSES=[{"date": "2026-11-30", "yt": "mdAlhC84lqo", "artist": "Red Axes", "title": "FTS", "kicker": "", "sub": "", "theme": "dark", "links": [["RED BOX ON BANDCAMP", "https://2020vision.bandcamp.com/album/red-box"], ["RED AXES ON INSTAGRAM", "https://www.instagram.com/redaxesofficial/"], ["LISTEN ON SPOTIFY", "https://open.spotify.com/album/7j5awzdkuOLAvSJOfKIBfw"]], "body": "Happy Monday, here's another feature off the Red Axes 'Red Box' EP, released on Friday.\n\nGot me shaking and groovin', what a blessing it is.\n\nCheck out the project, and show the boys some support."}]; // Daily Dose front door, one per day: goes live 6:45 AM Berlin on its date, stays up until the next one (FRIDAY above counts as one).
+const FRONT_DOOR=false; // homepage: false = lands on the main timeline (doses still show as timeline posts); true = opens on the Daily Dose door (or the Ambient Stage)
+const FRIDAY={"date":"2026-11-27","yt":"T8T54tYk2fU","kicker":"","heading":"Friday Releases, Nov 27","artist":"Red Axes","title":"Eko","sub":"","theme":"paper","shelf":true,"playlist":"https://open.spotify.com/playlist/4XHIWAkY2OPglDJkUmSBRC","playlistText":"All projects available here.\nSort by recently added.","body":"Researching Friday's releases while I prepare dinner.\n\nRed Axes EP is at the top of my list and I connected with 2 of the 4 tracks, fire release.\n\nShout out to all the artists and record labels, we love you!\n\nBelow you can see an overview of other projects released today. It will take me some time to sit with all the new releases.\n\n\n\nHappy Friday everyone... we don't know how many more Fridays we'll get."}; // Friday front door (temporary homepage). Remove this line to bring back the Ambient Stage.
+const DOSES=[{"date": "2026-11-30", "yt": "mdAlhC84lqo", "artist": "Red Axes", "title": "FTS", "kicker": "", "sub": "20/20 Vision Recordings", "theme": "paper", "art": "https://geo-media.beatport.com/image_size/1400x1400/6420e205-ed61-4944-8f1d-a69cc6489e45.jpg", "links": [["RED BOX ON BANDCAMP", "https://2020vision.bandcamp.com/album/red-box"], ["RED AXES ON INSTAGRAM", "https://www.instagram.com/redaxesofficial/"], ["LISTEN ON SPOTIFY", "https://open.spotify.com/album/7j5awzdkuOLAvSJOfKIBfw"]], "body": "Happy Monday, here's another feature off the Red Axes 'Red Box' EP, released on Friday.\n\n2 out of the 4 tracks from this EP made it to my library, that's rare.\n\nGot me shaking and groovin', what a blessing it is.\n\nCheck out the project, and show the boys some support."}]; // Daily Dose front door, one per day: goes live 6:45 AM Berlin on its date, stays up until the next one (FRIDAY above counts as one).
 const STAGE={post:"kali-malone-fastened-maze",kicker:"The Ambient Stage",logo:"ambient-stage-logo.webp",bg:"https://images.pexels.com/photos/8937434/pexels-photo-8937434.jpeg?auto=compress&cs=tinysrgb&w=1600",credit:["Photo · Vera Silkina / Pexels","https://www.pexels.com/photo/foggy-forest-8937434/"]};
 const POSTS=[
   {id:"kali-malone-fastened-maze",date:"2026-11-25",kicker:"TRACK OF THE DAY",full:true,noSign:true,forest:"https://images.pexels.com/photos/8937434/pexels-photo-8937434.jpeg?auto=compress&cs=tinysrgb&w=1600",ambient:true,title:"Fastened Maze",artist:"Kali Malone",label:"Ideologic Organ",bcEmbed:"track=127421812",
