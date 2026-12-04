@@ -373,7 +373,7 @@ const POSTS=[
    bc:"https://kalimalone.bandcamp.com/track/fastened-maze",
    links:[["KALI'S INSTAGRAM","https://www.instagram.com/hotscorpions/"],["KALI ON BANDCAMP","https://kalimalone.bandcamp.com/"],["ALL LIFE LONG ON BANDCAMP","https://kalimalone.bandcamp.com/album/all-life-long"]],
    body:"This song brought me to tears this morning.\n\nBeyond comprehension of the mind, it touched my heart in a profound way.\n\nAn instant portal to feel grief and let it flow through me. It didn't help me think of my mom, it allowed me to feel how much I miss her.\n\nThis isn't possible if I bury my face into the screens upon waking.\n\nMorning walks with beautiful, deep emotional music is a portal within. Thank you Kali."},
-  {id:"pablo-bolivar-wax-environnement",date:"2026-11-23",kicker:"DAILY DOSE",full:true,title:"Wax Environnement (Reprise)",artist:"Pablo Bolivar",label:"Seven Villas Music",video:"Uznl3NUrD68",
+  {id:"pablo-bolivar-wax-environnement",date:"2026-11-23",full:true,title:"Wax Environnement (Reprise)",artist:"Pablo Bolivar",label:"Seven Villas Music",video:"Uznl3NUrD68",
    img:"https://geo-media.beatport.com/image_size/500x500/a8e1e805-26c2-4c9f-8b2e-c03b09f661b8.jpg",
    bc:"https://sevenvillas.bandcamp.com/album/anjanas-20th-anniversary-reprise",sp:"https://open.spotify.com/album/3gPffH35DKJQbm7POGo1tZ",
    body:"Here's a taster of Pablo Bolivar's Wax Environnement (Reprise), coming off his recent release, the Anjanas 20th anniversary album.\n\nI believe this album is best absorbed in its entirety. Start it on track 1, let it rock, no skipping.\n\nIt's a beautiful and deep ride with lots of ebbs and flows."},
