@@ -1111,7 +1111,7 @@ html.on-fri,html.on-fri body{overflow:hidden}
   const bp=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(p=>[p.type,p.value]));
   const nowB=`${bp.year}-${bp.month}-${bp.day}T${bp.hour}:${bp.minute}`,preview=new URLSearchParams(location.search).get("dose");
   const all=(typeof DOSES!=="undefined"&&Array.isArray(DOSES)?DOSES.slice():[]).concat(typeof FRIDAY!=="undefined"&&FRIDAY?[FRIDAY]:[]).filter(x=>x&&x.date&&(x.yt||x.collage||x.cover));
-  const live=all.filter(x=>`${x.date}T06:45`<=nowB||x.date===all.map(y=>y.date).sort()[0]).sort((a,b)=>a.date<b.date?1:-1); // newest first
+  const live=all.filter(x=>(x.goLive||`${x.date}T06:45`)<=nowB||x.date===all.map(y=>y.date).sort()[0]).sort((a,b)=>a.date<b.date?1:-1); // newest first
   const F0=preview?all.find(x=>x.date===preview):live[0];
   if(!F0)return;
   const e=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
