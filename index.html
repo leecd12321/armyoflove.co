@@ -1062,6 +1062,13 @@ html.on-fri,html.on-fri body{overflow:hidden}
 .fri.dark .f-pl{outline:1px solid #3a352f}
 .fri .f-note p:empty{min-height:.9em}
 .fri .f-vid+h1{margin-top:24px}
+.fri .f-col{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fri .f-col img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#ddd5c7}
+.fri .f-col img:first-child{grid-column:span 2;grid-row:span 2;height:100%}
+.fri.paper h1+.f-col{margin-top:18px}
+.fri .f-cover{border:1px solid var(--ink);background:#111}
+.fri .f-cover img{width:100%;height:auto;display:block}
+.fri.paper h1+.f-cover{margin-top:18px}
 .fri.dark .f-vid{border:0}
 .fri.dark .f-top img{filter:invert(1) sepia(.15) brightness(1.55)}
 .fri.paper{background:var(--paper)}
@@ -1103,7 +1110,7 @@ html.on-fri,html.on-fri body{overflow:hidden}
   // Berlin clock: a dose dated D is live from D 06:45 Berlin until the next dose starts. ?dose=YYYY-MM-DD previews one.
   const bp=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(p=>[p.type,p.value]));
   const nowB=`${bp.year}-${bp.month}-${bp.day}T${bp.hour}:${bp.minute}`,preview=new URLSearchParams(location.search).get("dose");
-  const all=(typeof DOSES!=="undefined"&&Array.isArray(DOSES)?DOSES.slice():[]).concat(typeof FRIDAY!=="undefined"&&FRIDAY?[FRIDAY]:[]).filter(x=>x&&x.date&&x.yt);
+  const all=(typeof DOSES!=="undefined"&&Array.isArray(DOSES)?DOSES.slice():[]).concat(typeof FRIDAY!=="undefined"&&FRIDAY?[FRIDAY]:[]).filter(x=>x&&x.date&&(x.yt||x.collage||x.cover));
   const live=all.filter(x=>`${x.date}T06:45`<=nowB||x.date===all.map(y=>y.date).sort()[0]).sort((a,b)=>a.date<b.date?1:-1); // newest first
   const F0=preview?all.find(x=>x.date===preview):live[0];
   if(!F0)return;
@@ -1115,16 +1122,16 @@ html.on-fri,html.on-fri body{overflow:hidden}
   const lk=(r,n)=>((r.links||[]).find(x=>x[0]===n)||[])[1];
   const dt=new Date((sd||F.date)+"T12:00:00"),today=nowB.slice(0,10)===(sd||F.date);
   const day=dt.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"}).toUpperCase().replace(",", "");
-  const kick=F.kicker!=null?F.kicker:("DAILY DOSE · "+new Date(F.date+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}).toUpperCase().replace(",", ""));
-  const card=(r,i)=>{const bc=lk(r,"BANDCAMP"),sp=lk(r,"SPOTIFY");
+  const kick=F.kicker!=null?F.kicker:(""+new Date(F.date+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}).toUpperCase().replace(",", ""));
+  const card=(r,i)=>{const bc=lk(r,"BANDCAMP")||lk(r,"VINYL ONLY"),sp=lk(r,"SPOTIFY");
     return `<div class="f-card"><div class="f-cov"><img src="${e(r.img)}" alt="" loading="lazy">${r.rank&&r.rank<=5?`<span class="f-n">${r.rank}</span>`:""}</div>
     <div class="f-art">${e(r.noArtist?r.title:r.artist)}</div>${r.noArtist?"":`<div class="f-tit">${e(r.title)}</div>`}
     <div class="f-lb">${e(String(r.label||"").toUpperCase())}${r.type?" · "+e(r.type):""}</div>
     ${bc||sp?`<div class="f-links">${bc?`<a class="f-bc" href="${e(bc)}" target="_blank" rel="noopener">BANDCAMP</a>`:""}${sp?`<a href="${e(sp)}" target="_blank" rel="noopener">SPOTIFY</a>`:""}</div>`:""}</div>`};
   const inner=`
     <div class="f-hero">
-      ${F.theme==="paper"?`<div class="f-eb"><b>${e(F.kicker||"DAILY DOSE")}</b> · ${e(new Date(F.date+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}).toUpperCase())}</div><h1>${e(F.heading||(F.artist+" – "+F.title))}</h1>${F.sub?`<p class="f-by">${e(F.sub)}</p>`:""}`:""}
-      <div class="f-vid"><img src="https://i.ytimg.com/vi/${e(F.yt)}/maxresdefault.jpg" alt="">${F.art?`<div class="f-poster" aria-hidden="true"><div class="bg" style="background-image:url('${e(F.art)}')"></div><img src="${e(F.art)}" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;const u=this.src.split('/image_size/')[0]+'/image_size/500x500/'+this.src.split('/').pop();this.src=u;this.previousElementSibling.style.backgroundImage='url('+u+')'}">${touch?`<span class="pp"></span>`:""}</div>`:""}<button class="f-play" type="button" aria-label="Play ${e(F.artist)} – ${e(F.title)}"><span>▶ PLAY</span></button></div>
+      ${F.theme==="paper"?`<div class="f-eb">${F.kicker?`<b>${e(F.kicker)}</b> · `:""}${e(new Date(F.date+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}).toUpperCase())}</div><h1>${e(F.heading||(F.artist+" – "+F.title))}</h1>${F.sub?`<p class="f-by">${e(F.sub)}</p>`:""}`:""}
+      ${F.yt?`<div class="f-vid"><img src="https://i.ytimg.com/vi/${e(F.yt)}/maxresdefault.jpg" alt="">${F.art?`<div class="f-poster" aria-hidden="true"><div class="bg" style="background-image:url('${e(F.art)}')"></div><img src="${e(F.art)}" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;const u=this.src.split('/image_size/')[0]+'/image_size/500x500/'+this.src.split('/').pop();this.src=u;this.previousElementSibling.style.backgroundImage='url('+u+')'}">${touch?`<span class="pp"></span>`:""}</div>`:""}<button class="f-play" type="button" aria-label="Play ${e(F.artist)} – ${e(F.title)}"><span>▶ PLAY</span></button></div>`:F.cover?`<div class="f-cover"><img src="${e(F.cover)}" alt="${e(F.coverAlt||F.heading||"")}"></div>`:(F.collage&&rel.length?`<div class="f-col">${rel.map(r=>`<img src="${e(r.img)}" alt="${e((r.noArtist?r.title:r.artist+" – "+r.title)+" cover")}" loading="lazy">`).join("")}</div>`:"")}
       ${F.theme!=="paper"&&kick?`<div class="f-k">${e(kick)}</div>`:""}
       ${F.theme!=="paper"?`<h1>${e(F.heading||(F.artist+" – "+F.title))}</h1>`:""}
       ${F.theme!=="paper"&&F.sub?`<div class="f-lab">${e(String(F.sub).toUpperCase())}</div>`:""}
@@ -1139,7 +1146,7 @@ html.on-fri,html.on-fri body{overflow:hidden}
   const yt=a=>`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(F.yt)}?rel=0&playsinline=1&modestbranding=1&cc_load_policy=0${a?"&autoplay=1":""}" title="${e(F.artist)} – ${e(F.title)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   const wire=root=>{
     const th=root.querySelector(".f-vid img");if(th)th.addEventListener("load",()=>{if(th.naturalWidth<=120)th.src=`https://i.ytimg.com/vi/${F.yt}/hqdefault.jpg`});
-    if(touch){const v=root.querySelector(".f-vid"),art=v.querySelector(".f-poster");v.innerHTML=yt(false)+(art?art.outerHTML:""); // phones: YouTube's own play button = one tap (artwork sits on top, taps pass through)
+    if(!F.yt){}else if(touch){const v=root.querySelector(".f-vid"),art=v.querySelector(".f-poster");v.innerHTML=yt(false)+(art?art.outerHTML:""); // phones: YouTube's own play button = one tap (artwork sits on top, taps pass through)
       const a2=v.querySelector(".f-poster");if(a2){const off=()=>{a2.classList.add("gone")};window.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement&&v.contains(document.activeElement))off()},0))}}
     else root.querySelector(".f-play").addEventListener("click",()=>{root.querySelector(".f-vid").innerHTML=yt(true)});
     const sh=root.querySelector(".f-shelf");
