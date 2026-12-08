@@ -37,6 +37,9 @@ export function artFor(t, pref) {
 }
 
 export const titleHtml = (t) => `<b>${esc(t.artist.name)}</b> - ${esc(t.title)}`;
+// Music-video credit style: artist, "track", label on their own lines.
+export const creditsHtml = (t, cls = "c") =>
+  `<span class="${cls}-artist">${esc(t.artist.name)}</span><span class="${cls}-track">“${esc(t.title)}”</span>${t.label?.name ? `<span class="${cls}-label">${esc(t.label.name)}</span>` : ""}`;
 export const labelHtml = (t) => (t.label?.name ? `[${esc(t.label.name)}]` : "");
 const alt = (t) => `${t.artist.name} - ${t.title} artwork`;
 
@@ -50,11 +53,10 @@ export function featureHtml(t, { pref, saved, filter }) {
   </figure>
   <div class="card">
     ${t.isNew ? '<span class="new">NEW</span>' : ""}
-    <h2 class="title">${titleHtml(t)}</h2>
-    ${t.label?.name ? `<p class="label">${labelHtml(t)}</p>` : ""}
+    <h2 class="credits">${creditsHtml(t)}</h2>
     <p class="dates">${dates(t)}</p>
-    ${t.vibes.length ? `<div class="vibes" role="group" aria-label="Vibes: tap to see more like this">${t.vibes.map((v) => `<button type="button" class="vibe" data-vibe="${esc(v)}" aria-pressed="${filter === v}" aria-label="Show ${esc(vibeName(v))} tracks">${glyph(v)}<span>${esc(vibeName(v))}</span></button>`).join("")}</div>` : ""}
     ${t.note ? `<p class="note">${esc(t.note)}</p>` : ""}
+    ${t.vibes.length ? `<div class="vibes" role="group" aria-label="Vibes: tap to see more like this">${t.vibes.map((v) => `<button type="button" class="vibe" data-vibe="${esc(v)}" aria-pressed="${filter === v}" aria-label="Show ${esc(vibeName(v))} tracks">${glyph(v)}<span>${esc(vibeName(v))}</span></button>`).join("")}</div>` : ""}
     ${listenHtml(t)}
     <div class="actions">
       <button type="button" class="btn" data-save="${esc(t.id)}" aria-pressed="${saved.has(t.id)}">${saved.has(t.id) ? "Saved" : "Save"}</button>
@@ -77,8 +79,7 @@ export function rowHtml(t, { pref, saved, filter, showNew, open }) {
     <div>
       ${showNew ? '<div class="new">NEW</div>' : ""}
       <button type="button" class="rowtext" data-open="${esc(t.id)}" aria-expanded="false">
-        <span class="t">${titleHtml(t)}</span>
-        ${t.label?.name ? `<span class="l">${labelHtml(t)}</span>` : ""}
+        ${creditsHtml(t, "r")}
         <span class="d">${dates(t)}</span>
       </button>
       ${t.vibes.length ? `<div class="mini">${t.vibes.map((v) => `<button type="button" class="chip" data-vibe="${esc(v)}" aria-pressed="${filter === v}">${esc(vibeName(v))}</button>`).join("")}</div>` : ""}

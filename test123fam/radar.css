@@ -130,3 +130,22 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,6vw,60px);lin
 .pname{flex:1}
 .lpanel .arrow{width:22px;height:22px}
 .card .actions{margin-top:14px}
+
+/* Dec 8 (Lee): music-video credits, smoother dates, note above smaller vibe tags */
+.credits{margin:0;font-family:var(--body);line-height:1.15;overflow-wrap:anywhere}
+.c-artist{display:block;font-weight:700;font-size:clamp(26px,3vw,34px);letter-spacing:-.01em}
+.c-track{display:block;font-weight:500;font-size:clamp(22px,2.6vw,28px);margin-top:2px}
+.c-label{display:block;font-weight:400;font-size:clamp(16px,1.7vw,19px);color:var(--muted);margin-top:6px}
+.card .dates{font-family:var(--body);font-size:14px;color:var(--muted);letter-spacing:.01em;justify-content:flex-start;border:0;padding:0;margin:12px 0 0;gap:2px 10px}
+.card .dates .sep{color:var(--rule)}
+.card .note{border-top:1px solid var(--rule);padding-top:16px;margin-top:18px}
+.card .vibes{justify-content:flex-start;border:0;padding:16px 0 0;gap:10px}
+.card .vibe{width:64px;height:64px;font-family:var(--body);font-size:11px;gap:2px;border-width:1.25px;padding:4px}
+.card .vibe svg{width:15px;height:15px}
+.rowtext{font-family:var(--body);line-height:1.2}
+.r-artist{display:block;font-weight:700;font-size:18px}
+.r-track{display:block;font-weight:500;font-size:16px}
+.r-label{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.rowtext .d{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px}
+.rowtext:hover .r-artist,.rowopen:hover+div .r-artist{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media (max-width:760px){.card .vibe{width:60px;height:60px}}
