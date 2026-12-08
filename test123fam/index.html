@@ -76,7 +76,7 @@ let ui = {};
 const uid = () => Math.random().toString(36).slice(2, 9);
 const findIn = (list, cid) => { for (const c of list) { if (c.id === cid) return { c, list }; const hit = findIn(c.replies || [], cid); if (hit) return hit; } return null; };
 const findC = (cid) => { for (const list of Object.values(st.talk)) { const hit = findIn(list, cid); if (hit) return hit; } return null; };
-const talk = (t) => commentsHtml(t, st.talk[t.id] || [], ui);
+const talk = (t) => commentsHtml(t, st.talk[t.id] || [], { ...ui, collapsed: (st.collapsed ||= {}) });
 
 function layout() {
   const live = [...TRACKS].sort((a, b) => b.addedAt.localeCompare(a.addedAt));
@@ -164,6 +164,8 @@ main.addEventListener("submit", (e) => {
   persist(); render();
 });
 main.addEventListener("click", (e) => {
+  const col = e.target.closest("[data-collapse]");
+  if (col) { const id = col.dataset.collapse; (st.collapsed ||= {})[id] = !st.collapsed[id]; persist(); render(); focusAfter(`[data-collapse="${id}"].thread-toggle`); return; }
   const like = e.target.closest("[data-like]");
   if (like) { const hit = findC(like.dataset.like); if (hit) { hit.c.liked = !hit.c.liked; hit.c.likes = (hit.c.likes || 0) + (hit.c.liked ? 1 : -1); persist(); render(); focusAfter(`[data-like="${like.dataset.like}"]`); } return; }
   const rep = e.target.closest("[data-reply]");

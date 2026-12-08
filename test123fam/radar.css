@@ -245,3 +245,14 @@ main>.feature:first-child,main>.filterbar:first-child{padding-top:28px}
 .card .title .c-artist{font-weight:600}
 .card .title .c-track{font-weight:400}
 .replies.flat{padding-left:0;border-left:0}
+
+/* Collapse / expand threads (Reddit style): the toggle, or click the thread line */
+.thread{position:relative;margin-top:2px}
+.thread .replies{margin-top:4px;padding-left:16px;border-left:0}
+.tline{position:absolute;left:0;top:0;bottom:0;width:14px;margin-left:-6px;padding:0;border:0;background:transparent;cursor:pointer}
+.tline::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:#e2cdb4;transition:background .15s}
+.tline:hover::before{background:var(--rust)}
+.thread.flat .replies{padding-left:0}
+.thread.flat .tline{display:none}
+.thread-toggle{font-weight:500;color:var(--rust-ink);margin-left:-8px}
+.thread-toggle .tsign{display:inline-flex;width:16px;height:16px;border:1px solid currentColor;border-radius:3px;align-items:center;justify-content:center;font-size:12px;line-height:1;margin-right:2px}
