@@ -24,18 +24,34 @@ export function chrome(page, title) {
 }
 
 // Family talk: comments under a post (Family only; Lee turns them on per post).
+// One level of replies (reply to a reply lands in the same thread with an @name), hearts, and edit/delete for your own.
 const initials = (n) => n.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-export function commentsHtml(t, comments, { canPost = true } = {}) {
-  const n = comments.length;
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+function commentHtml(c, ui, parentId) {
+  const editing = ui.editing === c.id;
+  const replyTo = parentId || c.id;
+  return `<li class="cmt${parentId ? " reply" : ""}" id="cmt-${esc(c.id)}">
+    <span class="av" aria-hidden="true">${esc(initials(c.name))}</span>
+    <div class="cbody">
+      <div class="cmeta"><b>${esc(c.name)}</b>${c.badge ? `<span class="seal">${esc(c.badge)}</span>` : ""}<span class="when">${esc(c.when)}${c.edited ? " · edited" : ""}</span>${c.example ? '<span class="ex">EXAMPLE</span>' : ""}</div>
+      ${editing
+        ? `<form class="talk-form edit" data-editform="${esc(c.id)}"><label class="sr" for="e-${esc(c.id)}">Edit your comment</label><textarea id="e-${esc(c.id)}" name="text" rows="2" maxlength="600" required>${esc(c.text)}</textarea><div class="fbtns"><button class="btn" type="submit">Save</button><button class="btn ghost" type="button" data-cancel>Cancel</button></div></form>`
+        : `<p>${esc(c.text)}</p>`}
+      ${editing ? "" : `<div class="cacts">
+        <button type="button" class="cact heart" data-like="${esc(c.id)}" aria-pressed="${!!c.liked}" aria-label="${c.liked ? "Unlike" : "Like"} comment by ${esc(c.name)}">${HEART}<span>${c.likes || ""}</span></button>
+        <button type="button" class="cact" data-reply="${esc(replyTo)}" data-at="${parentId ? esc(c.name) : ""}">Reply</button>
+        ${c.mine ? `<button type="button" class="cact" data-edit="${esc(c.id)}">Edit</button><button type="button" class="cact" data-del="${esc(c.id)}">Delete</button>` : ""}
+      </div>`}
+      ${!parentId && c.replies?.length ? `<ol class="replies">${c.replies.map((r) => commentHtml(r, ui, c.id)).join("")}</ol>` : ""}
+      ${!parentId && ui.replying === c.id ? `<form class="talk-form replyform" data-replyform="${esc(c.id)}"><label class="sr" for="r-${esc(c.id)}">Reply</label><textarea id="r-${esc(c.id)}" name="text" rows="2" maxlength="600" required placeholder="Reply…">${ui.at ? esc("@" + ui.at + " ") : ""}</textarea><div class="fbtns"><button class="btn" type="submit">Reply</button><button class="btn ghost" type="button" data-cancel>Cancel</button></div></form>` : ""}
+    </div></li>`;
+}
+export function commentsHtml(t, comments, ui = {}) {
+  const n = comments.reduce((a, c) => a + 1 + (c.replies?.length || 0), 0);
   return `<section class="talk" aria-labelledby="talk-${esc(t.id)}">
     <div class="talk-head"><h3 id="talk-${esc(t.id)}">Family talk</h3><span class="talk-count">${n ? `${n} ${n === 1 ? "comment" : "comments"}` : ""}</span></div>
-    ${n ? `<ol class="talk-list">${comments.map((c) => `<li class="cmt">
-      <span class="av" aria-hidden="true">${esc(initials(c.name))}</span>
-      <div class="cbody">
-        <div class="cmeta"><b>${esc(c.name)}</b>${c.badge ? `<span class="seal">${esc(c.badge)}</span>` : ""}<span class="when">${esc(c.when)}</span>${c.example ? '<span class="ex">EXAMPLE</span>' : ""}</div>
-        <p>${esc(c.text)}</p>
-      </div></li>`).join("")}</ol>` : '<p class="caught">Be the first in the Family to say something.</p>'}
-    ${canPost ? `<form class="talk-form" data-talk="${esc(t.id)}"><label class="sr" for="c-${esc(t.id)}">Add a comment</label><textarea id="c-${esc(t.id)}" name="text" rows="2" maxlength="600" placeholder="Say something to the Family…" required></textarea><button class="btn" type="submit">Post</button></form>` : ""}
+    ${comments.length ? `<ol class="talk-list">${comments.map((c) => commentHtml(c, ui)).join("")}</ol>` : '<p class="caught">Be the first in the Family to say something.</p>'}
+    <form class="talk-form" data-talk="${esc(t.id)}"><label class="sr" for="c-${esc(t.id)}">Add a comment</label><textarea id="c-${esc(t.id)}" name="text" rows="2" maxlength="600" placeholder="Say something to the Family…" required></textarea><button class="btn" type="submit">Post</button></form>
   </section>`;
 }
 

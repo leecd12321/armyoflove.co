@@ -55,16 +55,22 @@ const persist = () => { try { localStorage.setItem(K, JSON.stringify(st)); } cat
 const GAP = 30 * 60 * 1000, now = Date.now();
 if (!st.lastSeen) { st.cutoff = null; }                       // first visit
 else if (now - st.lastSeen > GAP) { st.cutoff = st.lastSeen; } // a new visit: advance the baseline
-st.lastSeen = now; st.saved ||= []; st.pref ||= "vibe"; st.comments ||= {}; persist();
+st.lastSeen = now; st.saved ||= []; st.pref ||= "vibe";
 
-// Example comments so the layout can be judged (marked EXAMPLE on the page). Comments you post here stay in this browser.
-const EXAMPLES = {
-  "trk_simon-vuarambon-grey-area": [
-    { name: "Maya R.", badge: "Founding Family", when: "2h ago", text: "That build had me running faster on my last lap. Thank you for this one.", example: true },
-    { name: "Joost", badge: "Family", when: "35m ago", text: "Simon never misses. Adding it to my Sunday set.", example: true },
-  ],
-};
-const talk = (t) => commentsHtml(t, [...(EXAMPLES[t.id] || []), ...(st.comments[t.id] || [])]);
+// Family talk. Example comments (marked EXAMPLE) are seeded so the layout can be judged; anything you post,
+// edit, like or reply stays in this browser.
+if (!st.talk) {
+  st.talk = { "trk_simon-vuarambon-grey-area": [
+    { id: "ex1", name: "Maya R.", badge: "Founding Family", when: "2h ago", text: "That build had me running faster on my last lap. Thank you for this one.", likes: 4, example: true,
+      replies: [{ id: "ex1r1", name: "Leefer", badge: "Army of Love", when: "1h ago", text: "@Maya R. that's exactly the chapter I meant. Keep running!", likes: 2, example: true }] },
+    { id: "ex2", name: "Joost", badge: "Family", when: "35m ago", text: "Simon never misses. Adding it to my Sunday set.", likes: 1, example: true, replies: [] },
+  ] };
+}
+persist();
+let ui = {};
+const uid = () => Math.random().toString(36).slice(2, 9);
+const findC = (cid) => { for (const list of Object.values(st.talk)) for (const c of list) { if (c.id === cid) return { c, list }; const r = (c.replies || []).find((x) => x.id === cid); if (r) return { c: r, list: c.replies }; } return null; };
+const talk = (t) => commentsHtml(t, st.talk[t.id] || [], ui);
 
 function layout() {
   const live = [...TRACKS].sort((a, b) => b.addedAt.localeCompare(a.addedAt));
@@ -127,16 +133,26 @@ main.addEventListener("click", (e) => {
   if (s) { const id = s.dataset.save; st.saved = st.saved.includes(id) ? st.saved.filter((x) => x !== id) : [id, ...st.saved]; persist(); render(); }
 });
 
+const focusAfter = (sel) => requestAnimationFrame(() => document.querySelector(sel)?.focus());
 main.addEventListener("submit", (e) => {
-  const f = e.target.closest("[data-talk]");
-  if (!f) return;
-  e.preventDefault();
-  const text = f.text.value.trim();
-  if (!text) return;
-  const id = f.dataset.talk;
-  (st.comments[id] ||= []).push({ name: "You", badge: "Founding Family", when: "just now", text });
+  const f = e.target.closest("form"); if (!f) return;
+  const text = f.text?.value.trim(); e.preventDefault(); if (!text) return;
+  const me = { name: "You", badge: "Founding Family", when: "just now", mine: true, likes: 0 };
+  if (f.dataset.talk) { (st.talk[f.dataset.talk] ||= []).push({ id: uid(), ...me, text, replies: [] }); }
+  else if (f.dataset.replyform) { const hit = findC(f.dataset.replyform); if (hit) (hit.c.replies ||= []).push({ id: uid(), ...me, text }); ui = {}; }
+  else if (f.dataset.editform) { const hit = findC(f.dataset.editform); if (hit && hit.c.mine) { hit.c.text = text; hit.c.edited = true; } ui = {}; }
   persist(); render();
-  document.querySelector(`[data-talk="${CSS.escape(id)}"] textarea`)?.focus();
+});
+main.addEventListener("click", (e) => {
+  const like = e.target.closest("[data-like]");
+  if (like) { const hit = findC(like.dataset.like); if (hit) { hit.c.liked = !hit.c.liked; hit.c.likes = (hit.c.likes || 0) + (hit.c.liked ? 1 : -1); persist(); render(); focusAfter(`[data-like="${like.dataset.like}"]`); } return; }
+  const rep = e.target.closest("[data-reply]");
+  if (rep) { ui = { replying: rep.dataset.reply, at: rep.dataset.at || "" }; render(); focusAfter(`#r-${rep.dataset.reply}`); return; }
+  const ed = e.target.closest("[data-edit]");
+  if (ed) { ui = { editing: ed.dataset.edit }; render(); focusAfter(`#e-${ed.dataset.edit}`); return; }
+  const del = e.target.closest("[data-del]");
+  if (del) { const hit = findC(del.dataset.del); if (hit && hit.c.mine) { hit.list.splice(hit.list.indexOf(hit.c), 1); persist(); render(); } return; }
+  if (e.target.closest("[data-cancel]")) { ui = {}; render(); }
 });
 
 document.getElementById("sim").onclick = () => { st.cutoff = new Date("2026-12-08T12:00:00Z").getTime(); persist(); openId = null; render(); window.scrollTo({ top: 0 }); };
