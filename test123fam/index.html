@@ -16,10 +16,6 @@
 <body>
 <div class="wrap">
  <header class="top" id="top"></header>
- <div class="head">
-  <h1 id="h1">Family Radar</h1>
-  <a class="maplink" id="maplink" href="/test123fam?v=map"><span id="mapIcon"></span>View Music Map</a>
- </div>
  <main id="main" aria-live="polite"></main>
  <div class="testbar">
   <span>Test page: saves and visits are kept in this browser only.</span>
@@ -30,7 +26,7 @@
 <nav class="tabs" id="tabs" aria-label="Family"></nav>
 
 <script type="module">
-import { chrome, ICON, featureHtml, rowHtml, gateHtml, esc, wireListen } from "/test123fam/radar-ui.js";
+import { chrome, featureHtml, rowHtml, gateHtml, esc, wireListen, commentsHtml } from "/test123fam/radar-ui.js";
 import { vibeName, sleeveById } from "/test123fam/catalog.js";
 
 // ---- Test data (on the real site this comes from the database, Family only) ----
@@ -59,7 +55,16 @@ const persist = () => { try { localStorage.setItem(K, JSON.stringify(st)); } cat
 const GAP = 30 * 60 * 1000, now = Date.now();
 if (!st.lastSeen) { st.cutoff = null; }                       // first visit
 else if (now - st.lastSeen > GAP) { st.cutoff = st.lastSeen; } // a new visit: advance the baseline
-st.lastSeen = now; st.saved ||= []; st.pref ||= "vibe"; persist();
+st.lastSeen = now; st.saved ||= []; st.pref ||= "vibe"; st.comments ||= {}; persist();
+
+// Example comments so the layout can be judged (marked EXAMPLE on the page). Comments you post here stay in this browser.
+const EXAMPLES = {
+  "trk_simon-vuarambon-grey-area": [
+    { name: "Maya R.", badge: "Founding Family", when: "2h ago", text: "That build had me running faster on my last lap. Thank you for this one.", example: true },
+    { name: "Joost", badge: "Family", when: "35m ago", text: "Simon never misses. Adding it to my Sunday set.", example: true },
+  ],
+};
+const talk = (t) => commentsHtml(t, [...(EXAMPLES[t.id] || []), ...(st.comments[t.id] || [])]);
 
 function layout() {
   const live = [...TRACKS].sort((a, b) => b.addedAt.localeCompare(a.addedAt));
@@ -71,8 +76,7 @@ function layout() {
 }
 
 const view = new URLSearchParams(location.search).get("v") || "radar";
-chrome(view);
-document.getElementById("mapIcon").innerHTML = ICON.map;
+chrome(view, { radar: "Family Radar", map: "Music Map", saved: "Saved" }[view] || "Family Radar");
 const main = document.getElementById("main");
 wireListen(main);
 let filter = null, openId = null;
@@ -80,15 +84,13 @@ const saved = () => new Set(st.saved);
 
 function render() {
   const opts = { pref: st.pref, saved: saved(), filter };
-  const row = (t, extra = {}) => rowHtml(t, { ...opts, ...extra, open: t.id === openId });
+  const row = (t, extra = {}) => rowHtml(t, { ...opts, ...extra, open: t.id === openId, after: talk });
   if (view === "map") {
-    document.getElementById("h1").textContent = "Music Map"; document.getElementById("maplink").hidden = true;
-    main.innerHTML = gateHtml("The map is being drawn", "Ambient, High Pour Island and Minimal with Fries are the first places on it. Until then, every pick lives on the Radar.", "/test123fam", "Back to the Radar");
+        main.innerHTML = gateHtml("The map is being drawn", "Ambient, High Pour Island and Minimal with Fries are the first places on it. Until then, every pick lives on the Radar.", "/test123fam", "Back to the Radar");
     return;
   }
   if (view === "saved") {
-    document.getElementById("h1").textContent = "Saved"; document.getElementById("maplink").hidden = true;
-    const list = st.saved.map((id) => TRACKS.find((t) => t.id === id)).filter(Boolean);
+        const list = st.saved.map((id) => TRACKS.find((t) => t.id === id)).filter(Boolean);
     main.innerHTML = list.length
       ? `<section class="section"><p class="caught">Your private collection. Only you can see it.</p><ul class="rows">${list.map((t) => row(t)).join("")}</ul></section>`
       : gateHtml("Nothing saved yet", "Tap Save on any Radar pick and it lands here.", "/test123fam", "Go to the Radar");
@@ -105,7 +107,7 @@ function render() {
     ? `<section class="section"><h2>Latest on the Radar</h2>${earlier.length ? `<ul class="rows">${earlier.map((t) => row(t)).join("")}</ul>` : '<p class="caught">More picks are on their way.</p>'}</section>`
     : `<section class="section"><h2>New since your last visit</h2>${newItems.length ? `<ul class="rows">${newItems.map((t) => row(t, { showNew: true })).join("")}</ul>` : '<p class="caught">You’re all caught up.</p>'}</section>
        ${earlier.length ? `<section class="section"><h2>Earlier on the Radar</h2><ul class="rows">${earlier.map((t) => row(t)).join("")}</ul></section>` : ""}`;
-  main.innerHTML = `<article class="feature" aria-label="Lee's pick">${featureHtml(feature, opts)}</article>${lists}`;
+  main.innerHTML = `<article class="feature" aria-label="Lee's pick">${featureHtml(feature, opts)}${talk(feature)}</article>${lists}`;
 }
 
 main.addEventListener("click", (e) => {
@@ -123,6 +125,18 @@ main.addEventListener("click", (e) => {
   if (a) { st.pref = a.dataset.art; persist(); render(); return; }
   const s = e.target.closest("[data-save]");
   if (s) { const id = s.dataset.save; st.saved = st.saved.includes(id) ? st.saved.filter((x) => x !== id) : [id, ...st.saved]; persist(); render(); }
+});
+
+main.addEventListener("submit", (e) => {
+  const f = e.target.closest("[data-talk]");
+  if (!f) return;
+  e.preventDefault();
+  const text = f.text.value.trim();
+  if (!text) return;
+  const id = f.dataset.talk;
+  (st.comments[id] ||= []).push({ name: "You", badge: "Founding Family", when: "just now", text });
+  persist(); render();
+  document.querySelector(`[data-talk="${CSS.escape(id)}"] textarea`)?.focus();
 });
 
 document.getElementById("sim").onclick = () => { st.cutoff = new Date("2026-12-08T12:00:00Z").getTime(); persist(); openId = null; render(); window.scrollTo({ top: 0 }); };

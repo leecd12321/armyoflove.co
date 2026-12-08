@@ -14,13 +14,29 @@ const ICON = {
 export { ICON };
 
 // Header + mobile bottom tabs. page: "radar" | "map" | "saved"
-export function chrome(page) {
+export function chrome(page, title) {
   const cur = (p) => (p === page ? ' aria-current="page"' : "");
   document.getElementById("top").innerHTML = `
-    <a class="wordmark" href="/"><img src="/army-of-love-wordmark.png" alt="Army of Love" width="640" height="135"></a>
-    <nav class="nav" aria-label="Family"><a href="/test123fam"${cur("radar")}>Radar</a><a href="/test123fam?v=map"${cur("map")}>Music Map</a><a href="/test123fam?v=saved"${cur("saved")}>Saved</a></nav>`;
+    <div class="brand"><a class="wordmark" href="/"><img src="/army-of-love-wordmark.png" alt="Army of Love" width="640" height="135"></a><span class="bar" aria-hidden="true"></span><h1 class="ptitle">${esc(title)}</h1></div>
+    <nav class="nav" aria-label="Family"><a href="/test123fam"${cur("radar")}>Radar</a><a href="/test123fam?v=map"${cur("map")}>${ICON.map}Music Map</a><a href="/test123fam?v=saved"${cur("saved")}>Saved</a></nav>`;
   document.getElementById("tabs").innerHTML = `
     <a href="/test123fam"${cur("radar")}>${ICON.radar}Radar</a><a href="/test123fam?v=map"${cur("map")}>${ICON.pin}Map</a><a href="/test123fam?v=saved"${cur("saved")}>${ICON.save}Saved</a>`;
+}
+
+// Family talk: comments under a post (Family only; Lee turns them on per post).
+const initials = (n) => n.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+export function commentsHtml(t, comments, { canPost = true } = {}) {
+  const n = comments.length;
+  return `<section class="talk" aria-labelledby="talk-${esc(t.id)}">
+    <div class="talk-head"><h3 id="talk-${esc(t.id)}">Family talk</h3><span class="talk-count">${n ? `${n} ${n === 1 ? "comment" : "comments"}` : ""}</span></div>
+    ${n ? `<ol class="talk-list">${comments.map((c) => `<li class="cmt">
+      <span class="av" aria-hidden="true">${esc(initials(c.name))}</span>
+      <div class="cbody">
+        <div class="cmeta"><b>${esc(c.name)}</b>${c.badge ? `<span class="seal">${esc(c.badge)}</span>` : ""}<span class="when">${esc(c.when)}</span>${c.example ? '<span class="ex">EXAMPLE</span>' : ""}</div>
+        <p>${esc(c.text)}</p>
+      </div></li>`).join("")}</ol>` : '<p class="caught">Be the first in the Family to say something.</p>'}
+    ${canPost ? `<form class="talk-form" data-talk="${esc(t.id)}"><label class="sr" for="c-${esc(t.id)}">Add a comment</label><textarea id="c-${esc(t.id)}" name="text" rows="2" maxlength="600" placeholder="Say something to the Family…" required></textarea><button class="btn" type="submit">Post</button></form>` : ""}
+  </section>`;
 }
 
 export const dates = (t) =>
@@ -64,11 +80,11 @@ export function featureHtml(t, { pref, saved, filter }) {
   </div>`;
 }
 
-export function rowHtml(t, { pref, saved, filter, showNew, open }) {
+export function rowHtml(t, { pref, saved, filter, showNew, open, after }) {
   if (open) {
     return `<li class="row-open" id="open-${esc(t.id)}">
       <button type="button" class="closer" data-open="${esc(t.id)}" aria-expanded="true" aria-label="Close ${esc(t.artist.name)} - ${esc(t.title)}">Close <span aria-hidden="true">✕</span></button>
-      <article class="feature inrow">${featureHtml({ ...t, isNew: showNew }, { pref, saved, filter })}</article>
+      <article class="feature inrow">${featureHtml({ ...t, isNew: showNew }, { pref, saved, filter })}${after ? after(t) : ""}</article>
     </li>`;
   }
   const art = artFor(t, pref);

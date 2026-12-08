@@ -149,3 +149,31 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,6vw,60px);lin
 .rowtext .d{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px}
 .rowtext:hover .r-artist,.rowopen:hover+div .r-artist{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 @media (max-width:760px){.card .vibe{width:60px;height:60px}}
+
+/* Dec 8 (Lee): page title next to the logo, Music Map in the top nav */
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand .bar{width:1px;height:28px;background:var(--rule-strong)}
+.ptitle{font-family:var(--display);font-weight:700;font-size:26px;line-height:1;margin:0;letter-spacing:0;white-space:nowrap}
+.nav a{display:inline-flex;align-items:center;gap:7px}
+.nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.top{padding:20px 0 16px}
+main>.feature:first-child,main>.filterbar:first-child{padding-top:28px}
+@media (max-width:760px){.ptitle{font-size:22px}.brand{gap:10px}.brand .bar{height:22px}.wordmark img{height:20px}}
+
+/* Family talk (comments) */
+.talk{grid-column:1/-1;border-top:1px solid var(--rule);margin-top:8px;padding-top:20px}
+.talk-head{display:flex;align-items:baseline;gap:12px}
+.talk h3{font-family:var(--display);font-weight:700;font-size:22px;margin:0}
+.talk-count{font-size:14px;color:var(--muted)}
+.talk-list{list-style:none;margin:12px 0 0;padding:0}
+.cmt{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.av{width:40px;height:40px;border-radius:50%;background:#e6d3bd;color:var(--rust-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.cmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:14px}
+.cmeta b{font-size:15px}
+.seal{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust-ink);border:1px solid var(--rust);border-radius:999px;padding:1px 8px}
+.when{color:var(--muted)}
+.ex{font-size:10px;letter-spacing:.12em;color:var(--muted);border:1px dashed var(--rule);padding:1px 6px;border-radius:3px}
+.cbody p{margin:4px 0 0;font-size:16px;line-height:1.5;white-space:pre-line}
+.talk-form{display:flex;gap:10px;align-items:flex-start;margin-top:16px}
+.talk-form textarea{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;min-height:48px;resize:vertical}
+.talk-form textarea:focus-visible{outline:2px solid var(--rust);outline-offset:1px}
