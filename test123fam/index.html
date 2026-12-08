@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Family Radar (test) · Army of Love</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/test123fam/radar.css">
+<style>
+.testbar{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);margin-top:40px;padding-top:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.testbar button{background:none;border:1px solid var(--rule);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top" id="top"></header>
+ <div class="head">
+  <h1 id="h1">Family Radar</h1>
+  <a class="maplink" id="maplink" href="/test123fam?v=map"><span id="mapIcon"></span>View Music Map</a>
+ </div>
+ <main id="main" aria-live="polite"></main>
+ <div class="testbar">
+  <span>Test page: saves and visits are kept in this browser only.</span>
+  <button type="button" id="sim">Simulate coming back tomorrow</button>
+  <button type="button" id="reset">Reset test</button>
+ </div>
+</div>
+<nav class="tabs" id="tabs" aria-label="Family"></nav>
+
+<script type="module">
+import { chrome, ICON, featureHtml, rowHtml, gateHtml, esc, wireListen } from "/test123fam/radar-ui.js";
+import { vibeName, sleeveById } from "/test123fam/catalog.js";
+
+// ---- Test data (on the real site this comes from the database, Family only) ----
+const sleeve = (id) => { const s = sleeveById(id); return s ? { id: s.id, name: s.name, src: "/test123fam/canyon-launch.jpg" } : null; };
+const TRACKS = [
+  { id: "trk_simon-vuarambon-grey-area", artist: { id: "simon-vuarambon", name: "Simon Vuarambon" }, title: "Grey Area",
+    label: { id: "bedrock-records", name: "Bedrock Records" }, releasedOn: "2026-10-09", addedAt: "2026-12-08T19:00:00Z",
+    vibes: ["driving"], primaryVibe: "driving", vibeArt: sleeve("driving-canyon-launch"),
+    originalArt: "https://i.scdn.co/image/ab67616d0000b273acbff78a97ad37d02c63223e",
+    note: "A blaster from our dear brother Simon Vuarambon.\nThis track fills me with energy as it builds up and explodes with a deep driving force and lots of tasty textures.\n\nPerfect for the last chapter of a run, when you need an extra boost.",
+    links: [{ id: "spotify", name: "Spotify", url: "https://open.spotify.com/track/7edwVXemjnZR6UCovDi9g1" },
+            { id: "bandcamp", name: "Bandcamp", url: "https://bedrockrecords.bandcamp.com/album/metro-grey-area" }],
+    featured: true },
+  { id: "trk_16bl-jack-marcaux-raygun", artist: { id: "16bl", name: "16BL & Jack Marcaux" }, title: "Raygun",
+    label: { id: "bedrock-records", name: "Bedrock Records" }, releasedOn: "2026-12-04", addedAt: "2026-12-08T14:50:00Z",
+    vibes: [], primaryVibe: null, vibeArt: null, originalArt: "https://f4.bcbits.com/img/a2595134114_10.jpg", note: null,
+    links: [{ id: "spotify", name: "Spotify", url: "https://open.spotify.com/track/4977uyh1NXUWfaqczDZsfz" },
+            { id: "bandcamp", name: "Bandcamp", url: "https://bedrockrecords.bandcamp.com/track/raygun" }],
+    featured: false },
+];
+
+// ---- Same rules as the real site, kept in this browser ----
+const K = "aol-test123fam";
+const st = (() => { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch { return {}; } })();
+const persist = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch {} };
+const GAP = 30 * 60 * 1000, now = Date.now();
+if (!st.lastSeen) { st.cutoff = null; }                       // first visit
+else if (now - st.lastSeen > GAP) { st.cutoff = st.lastSeen; } // a new visit: advance the baseline
+st.lastSeen = now; st.saved ||= []; st.pref ||= "vibe"; persist();
+
+function layout() {
+  const live = [...TRACKS].sort((a, b) => b.addedAt.localeCompare(a.addedAt));
+  const feature = live.find((t) => t.featured) || live[0];
+  const rest = live.filter((t) => t !== feature);
+  const isNew = (t) => st.cutoff != null && new Date(t.addedAt).getTime() > st.cutoff;
+  return { firstVisit: st.cutoff == null, feature: { ...feature, isNew: isNew(feature) },
+    newItems: st.cutoff != null ? rest.filter(isNew) : [], earlier: st.cutoff != null ? rest.filter((t) => !isNew(t)) : rest };
+}
+
+const view = new URLSearchParams(location.search).get("v") || "radar";
+chrome(view);
+document.getElementById("mapIcon").innerHTML = ICON.map;
+const main = document.getElementById("main");
+wireListen(main);
+let filter = null, openId = null;
+const saved = () => new Set(st.saved);
+
+function render() {
+  const opts = { pref: st.pref, saved: saved(), filter };
+  const row = (t, extra = {}) => rowHtml(t, { ...opts, ...extra, open: t.id === openId });
+  if (view === "map") {
+    document.getElementById("h1").textContent = "Music Map"; document.getElementById("maplink").hidden = true;
+    main.innerHTML = gateHtml("The map is being drawn", "Ambient, High Pour Island and Minimal with Fries are the first places on it. Until then, every pick lives on the Radar.", "/test123fam", "Back to the Radar");
+    return;
+  }
+  if (view === "saved") {
+    document.getElementById("h1").textContent = "Saved"; document.getElementById("maplink").hidden = true;
+    const list = st.saved.map((id) => TRACKS.find((t) => t.id === id)).filter(Boolean);
+    main.innerHTML = list.length
+      ? `<section class="section"><p class="caught">Your private collection. Only you can see it.</p><ul class="rows">${list.map((t) => row(t)).join("")}</ul></section>`
+      : gateHtml("Nothing saved yet", "Tap Save on any Radar pick and it lands here.", "/test123fam", "Go to the Radar");
+    return;
+  }
+  const { feature, newItems, earlier, firstVisit } = layout();
+  if (filter) {
+    const all = [feature, ...newItems, ...earlier].filter((t) => t.vibes.includes(filter));
+    main.innerHTML = `<div class="filterbar"><span class="lbl">SHOWING</span><button type="button" class="chip" aria-pressed="true" data-vibe="${esc(filter)}">${esc(vibeName(filter))} ✕</button><span class="caught">${all.length} ${all.length === 1 ? "track" : "tracks"}</span></div>
+      <ul class="rows" style="border-top:0">${all.map((t) => row(t)).join("")}</ul>`;
+    return;
+  }
+  const lists = firstVisit
+    ? `<section class="section"><h2>Latest on the Radar</h2>${earlier.length ? `<ul class="rows">${earlier.map((t) => row(t)).join("")}</ul>` : '<p class="caught">More picks are on their way.</p>'}</section>`
+    : `<section class="section"><h2>New since your last visit</h2>${newItems.length ? `<ul class="rows">${newItems.map((t) => row(t, { showNew: true })).join("")}</ul>` : '<p class="caught">You’re all caught up.</p>'}</section>
+       ${earlier.length ? `<section class="section"><h2>Earlier on the Radar</h2><ul class="rows">${earlier.map((t) => row(t)).join("")}</ul></section>` : ""}`;
+  main.innerHTML = `<article class="feature" aria-label="Lee's pick">${featureHtml(feature, opts)}</article>${lists}`;
+}
+
+main.addEventListener("click", (e) => {
+  const o = e.target.closest("[data-open]");
+  if (o) {
+    const id = o.dataset.open; openId = openId === id ? null : id; render();
+    const el = openId && document.getElementById(`open-${id}`);
+    if (el) { el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); el.querySelector(".closer")?.focus({ preventScroll: true }); }
+    else main.querySelector(`[data-open="${CSS.escape(id)}"]`)?.focus();
+    return;
+  }
+  const v = e.target.closest("[data-vibe]");
+  if (v) { filter = filter === v.dataset.vibe ? null : v.dataset.vibe; openId = null; render(); window.scrollTo({ top: 0 }); return; }
+  const a = e.target.closest("[data-art]");
+  if (a) { st.pref = a.dataset.art; persist(); render(); return; }
+  const s = e.target.closest("[data-save]");
+  if (s) { const id = s.dataset.save; st.saved = st.saved.includes(id) ? st.saved.filter((x) => x !== id) : [id, ...st.saved]; persist(); render(); }
+});
+
+document.getElementById("sim").onclick = () => { st.cutoff = new Date("2026-12-08T12:00:00Z").getTime(); persist(); openId = null; render(); window.scrollTo({ top: 0 }); };
+document.getElementById("reset").onclick = () => { try { localStorage.removeItem(K); } catch {} location.href = "/test123fam"; };
+render();
+</script>
+</body>
+</html>
