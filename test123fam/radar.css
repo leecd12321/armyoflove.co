@@ -244,3 +244,4 @@ main>.feature:first-child,main>.filterbar:first-child{padding-top:28px}
 .card .title .c-artist,.card .title .c-dash,.card .title .c-track{display:inline;margin:0;font-size:inherit;letter-spacing:0}
 .card .title .c-artist{font-weight:600}
 .card .title .c-track{font-weight:400}
+.replies.flat{padding-left:0;border-left:0}

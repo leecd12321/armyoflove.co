@@ -67,14 +67,15 @@ if (!st.notifs) st.notifs = [
 if (!st.talk) {
   st.talk = { "trk_simon-vuarambon-grey-area": [
     { id: "ex1", name: "Maya R.", badge: "Founding Family", when: "2h ago", text: "That build had me running faster on my last lap. Thank you for this one.", likes: 4, example: true,
-      replies: [{ id: "ex1r1", name: "Leefer", badge: "Army of Love", when: "1h ago", text: "@Maya R. that's exactly the chapter I meant. Keep running!", likes: 2, example: true }] },
+      replies: [{ id: "ex1r1", name: "Leefer", badge: "Army of Love", when: "1h ago", text: "That's exactly the chapter I meant. Keep running!", likes: 2, example: true, replies: [] }] },
     { id: "ex2", name: "Joost", badge: "Family", when: "35m ago", text: "Simon never misses. Adding it to my Sunday set.", likes: 1, example: true, replies: [] },
   ] };
 }
 persist();
 let ui = {};
 const uid = () => Math.random().toString(36).slice(2, 9);
-const findC = (cid) => { for (const list of Object.values(st.talk)) for (const c of list) { if (c.id === cid) return { c, list }; const r = (c.replies || []).find((x) => x.id === cid); if (r) return { c: r, list: c.replies }; } return null; };
+const findIn = (list, cid) => { for (const c of list) { if (c.id === cid) return { c, list }; const hit = findIn(c.replies || [], cid); if (hit) return hit; } return null; };
+const findC = (cid) => { for (const list of Object.values(st.talk)) { const hit = findIn(list, cid); if (hit) return hit; } return null; };
 const talk = (t) => commentsHtml(t, st.talk[t.id] || [], ui);
 
 function layout() {
@@ -106,11 +107,8 @@ function render() {
   if (view === "dashboard") {
     const list = st.saved.map((id) => TRACKS.find((t) => t.id === id)).filter(Boolean);
     const mine = [];
-    for (const [tid, cs] of Object.entries(st.talk)) for (const c of cs) {
-      const tr = TRACKS.find((t) => t.id === tid);
-      if (c.mine) mine.push({ c, tr });
-      for (const r of c.replies || []) if (r.mine) mine.push({ c: r, tr });
-    }
+    const walk = (list, tr) => { for (const c of list) { if (c.mine) mine.push({ c, tr }); walk(c.replies || [], tr); } };
+    for (const [tid, cs] of Object.entries(st.talk)) walk(cs, TRACKS.find((t) => t.id === tid));
     const icon = (k) => k === "pick" ? ICON.radar : k === "like" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>' : ICON.bell;
     const n = unread();
     main.innerHTML = `<section class="dash-sec"><h2>Notifications ${n ? `<small>${n} new</small>` : ""}</h2>
@@ -161,7 +159,7 @@ main.addEventListener("submit", (e) => {
     (st.talk[f.dataset.talk] ||= []).push(mineC);
     if (!st.notifs.some((x) => x.kind === "like")) { mineC.likes = 1; st.notifs.push({ id: uid(), kind: "like", text: "Joost liked your comment", track: f.dataset.talk, when: "just now", read: false, example: true }); setUnread(unread()); }
   }
-  else if (f.dataset.replyform) { const hit = findC(f.dataset.replyform); if (hit) (hit.c.replies ||= []).push({ id: uid(), ...me, text }); ui = {}; }
+  else if (f.dataset.replyform) { const hit = findC(f.dataset.replyform); if (hit) (hit.c.replies ||= []).push({ id: uid(), ...me, text, replies: [] }); ui = {}; }
   else if (f.dataset.editform) { const hit = findC(f.dataset.editform); if (hit && hit.c.mine) { hit.c.text = text; hit.c.edited = true; } ui = {}; }
   persist(); render();
 });
@@ -169,7 +167,7 @@ main.addEventListener("click", (e) => {
   const like = e.target.closest("[data-like]");
   if (like) { const hit = findC(like.dataset.like); if (hit) { hit.c.liked = !hit.c.liked; hit.c.likes = (hit.c.likes || 0) + (hit.c.liked ? 1 : -1); persist(); render(); focusAfter(`[data-like="${like.dataset.like}"]`); } return; }
   const rep = e.target.closest("[data-reply]");
-  if (rep) { ui = { replying: rep.dataset.reply, at: rep.dataset.at || "" }; render(); focusAfter(`#r-${rep.dataset.reply}`); return; }
+  if (rep) { ui = ui.replying === rep.dataset.reply ? {} : { replying: rep.dataset.reply }; render(); focusAfter(`#r-${rep.dataset.reply}`); return; }
   const ed = e.target.closest("[data-edit]");
   if (ed) { ui = { editing: ed.dataset.edit }; render(); focusAfter(`#e-${ed.dataset.edit}`); return; }
   const del = e.target.closest("[data-del]");

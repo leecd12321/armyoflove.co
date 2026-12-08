@@ -29,10 +29,11 @@ export function chrome(page, title) {
 // One level of replies (reply to a reply lands in the same thread with an @name), hearts, and edit/delete for your own.
 const initials = (n) => n.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
-function commentHtml(c, ui, parentId) {
+const MAX_INDENT = 3; // deeper replies still nest under their comment, without indenting further
+function commentHtml(c, ui, depth = 0) {
   const editing = ui.editing === c.id;
-  const replyTo = parentId || c.id;
-  return `<li class="cmt${parentId ? " reply" : ""}" id="cmt-${esc(c.id)}">
+  const kids = c.replies || [];
+  return `<li class="cmt${depth ? " reply" : ""}" id="cmt-${esc(c.id)}">
     <span class="av" aria-hidden="true">${esc(initials(c.name))}</span>
     <div class="cbody">
       <div class="cmeta"><b>${esc(c.name)}</b>${c.badge ? `<span class="seal">${esc(c.badge)}</span>` : ""}<span class="when">${esc(c.when)}${c.edited ? " · edited" : ""}</span>${c.example ? '<span class="ex">EXAMPLE</span>' : ""}</div>
@@ -41,15 +42,16 @@ function commentHtml(c, ui, parentId) {
         : `<p>${esc(c.text)}</p>`}
       ${editing ? "" : `<div class="cacts">
         <button type="button" class="cact heart" data-like="${esc(c.id)}" aria-pressed="${!!c.liked}" aria-label="${c.liked ? "Unlike" : "Like"} comment by ${esc(c.name)}">${HEART}<span>${c.likes || ""}</span></button>
-        <button type="button" class="cact" data-reply="${esc(replyTo)}" data-at="${parentId ? esc(c.name) : ""}">Reply</button>
+        <button type="button" class="cact" data-reply="${esc(c.id)}" aria-expanded="${ui.replying === c.id}">Reply</button>
         ${c.mine ? `<button type="button" class="cact" data-edit="${esc(c.id)}">Edit</button><button type="button" class="cact" data-del="${esc(c.id)}">Delete</button>` : ""}
       </div>`}
-      ${!parentId && c.replies?.length ? `<ol class="replies">${c.replies.map((r) => commentHtml(r, ui, c.id)).join("")}</ol>` : ""}
-      ${!parentId && ui.replying === c.id ? `<form class="talk-form replyform" data-replyform="${esc(c.id)}"><label class="sr" for="r-${esc(c.id)}">Reply</label><textarea id="r-${esc(c.id)}" name="text" rows="2" maxlength="600" required placeholder="Reply…">${ui.at ? esc("@" + ui.at + " ") : ""}</textarea><div class="fbtns"><button class="btn" type="submit">Reply</button><button class="btn ghost" type="button" data-cancel>Cancel</button></div></form>` : ""}
+      ${ui.replying === c.id ? `<form class="talk-form replyform" data-replyform="${esc(c.id)}"><label class="sr" for="r-${esc(c.id)}">Reply to ${esc(c.name)}</label><textarea id="r-${esc(c.id)}" name="text" rows="2" maxlength="600" required placeholder="Reply to ${esc(c.name)}…"></textarea><div class="fbtns"><button class="btn" type="submit">Reply</button><button class="btn ghost" type="button" data-cancel>Cancel</button></div></form>` : ""}
+      ${kids.length ? `<ol class="replies${depth + 1 > MAX_INDENT ? " flat" : ""}">${kids.map((r) => commentHtml(r, ui, depth + 1)).join("")}</ol>` : ""}
     </div></li>`;
 }
+const countAll = (list) => list.reduce((a, c) => a + 1 + countAll(c.replies || []), 0);
 export function commentsHtml(t, comments, ui = {}) {
-  const n = comments.reduce((a, c) => a + 1 + (c.replies?.length || 0), 0);
+  const n = countAll(comments);
   return `<section class="talk" aria-labelledby="talk-${esc(t.id)}">
     <div class="talk-head"><h3 id="talk-${esc(t.id)}">Family talk</h3><span class="talk-count">${n ? `${n} ${n === 1 ? "comment" : "comments"}` : ""}</span></div>
     ${comments.length ? `<ol class="talk-list">${comments.map((c) => commentHtml(c, ui)).join("")}</ol>` : '<p class="caught">Be the first in the Family to say something.</p>'}
