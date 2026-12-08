@@ -191,3 +191,56 @@ main>.feature:first-child,main>.filterbar:first-child{padding-top:28px}
 .talk-form.edit,.talk-form.replyform{flex-direction:column;align-items:stretch;margin-top:8px}
 .fbtns{display:flex;gap:8px}
 .btn.ghost{background:transparent;border-color:var(--rule)}
+
+/* Dashboard: unread badge + notifications */
+.dot{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--rust);color:#fff6ea;font-family:var(--body);font-size:11px;font-weight:700;margin-left:4px}
+.tabs a{position:relative}
+.tabs .dot{position:absolute;top:2px;left:calc(50% + 6px);margin:0}
+.dash-sec{padding:26px 0 8px}
+.dash-sec h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.6vw,28px);margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
+.dash-sec h2 small{font-family:var(--body);font-weight:400;font-size:14px;color:var(--muted)}
+.notes{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule-strong)}
+.note-i{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.note-i .ic{width:36px;height:36px;border-radius:50%;background:#efe3d1;display:flex;align-items:center;justify-content:center;color:var(--rust-ink)}
+.note-i .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7}
+.note-i.unread{background:linear-gradient(90deg,rgba(185,72,26,.07),transparent 70%)}
+.note-i.unread .nt::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rust);margin-right:8px;vertical-align:middle}
+.nt{font-size:16px}
+.nw{font-size:13px;color:var(--muted)}
+.note-i a.go{font-size:14px;white-space:nowrap}
+.mycmts{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule-strong)}
+.mycmts li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.mycmts .on{font-size:13px;color:var(--muted)}
+
+/* ===== Brief v3 typography (Dec 8): sturdy serif for headings, sharp serif for track credits ===== */
+:root{--sturdy:"Fraunces",Georgia,serif;--sharp:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif}
+.ptitle,.section h2:not(.title),.dash-sec h2,.talk h3,.gate h2{font-family:var(--sturdy);font-weight:700;letter-spacing:-.01em}
+.nav,.seg button,.btn,.closer,.maplink{font-family:var(--sturdy)}
+.nav{font-weight:500}
+.btn{font-weight:600}
+/* Feature credits */
+.card .title{font-family:var(--sharp);font-size:clamp(26px,3vw,34px);line-height:1.15;margin:0;overflow-wrap:anywhere}
+.c-artist{font-weight:600}
+.c-dash{font-weight:600}
+.c-track{font-weight:400}
+.card .label{font-family:var(--sharp);font-size:clamp(18px,2vw,22px);margin:4px 0 0;font-weight:400}
+.card .dates{font-family:var(--sharp);font-size:15px;letter-spacing:.01em;color:var(--muted)}
+.card .dates .sep{color:var(--muted);opacity:.6}
+/* Vibe tags: serif label, small glyph */
+.card .vibe{font-family:var(--sturdy);font-size:12px}
+/* Rows: Artist - Track on one line, [Label], quiet dates */
+.rowtext{font-family:var(--sharp)}
+.r-title{display:block;font-size:19px;line-height:1.2}
+.r-artist{display:inline;font-weight:600;font-size:inherit}
+.r-dash{font-weight:600}
+.r-track{display:inline;font-weight:400;font-size:inherit}
+.r-label{display:block;font-family:var(--sharp);font-size:15px;color:var(--ink);margin-top:2px}
+.rowtext .d{font-family:var(--sharp);font-size:13.5px}
+/* Square art frame; Original Art shows the full cover */
+.art .frame{aspect-ratio:1/1;background:#ece2d2}
+.art img{width:100%;height:100%;max-height:none;object-fit:cover}
+.art img.art-original{object-fit:contain}
+@media (max-width:760px){.art img{aspect-ratio:auto}}
+.card .title .c-artist,.card .title .c-dash,.card .title .c-track{display:inline;margin:0;font-size:inherit;letter-spacing:0}
+.card .title .c-artist{font-weight:600}
+.card .title .c-track{font-weight:400}

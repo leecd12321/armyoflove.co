@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Family Radar (test) · Army of Love</title>
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600;6..96,700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="/test123fam/radar.css">
 <style>
 .testbar{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);margin-top:40px;padding-top:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
@@ -18,7 +18,7 @@
  <header class="top" id="top"></header>
  <main id="main" aria-live="polite"></main>
  <div class="testbar">
-  <span>Test page: saves and visits are kept in this browser only.</span>
+  <span>Test page: saves, comments and visits are kept in this browser only.</span>
   <button type="button" id="sim">Simulate coming back tomorrow</button>
   <button type="button" id="reset">Reset test</button>
  </div>
@@ -26,7 +26,7 @@
 <nav class="tabs" id="tabs" aria-label="Family"></nav>
 
 <script type="module">
-import { chrome, featureHtml, rowHtml, gateHtml, esc, wireListen, commentsHtml } from "/test123fam/radar-ui.js";
+import { chrome, featureHtml, rowHtml, gateHtml, esc, wireListen, commentsHtml, setUnread, ICON } from "/test123fam/radar-ui.js";
 import { vibeName, sleeveById } from "/test123fam/catalog.js";
 
 // ---- Test data (on the real site this comes from the database, Family only) ----
@@ -55,7 +55,12 @@ const persist = () => { try { localStorage.setItem(K, JSON.stringify(st)); } cat
 const GAP = 30 * 60 * 1000, now = Date.now();
 if (!st.lastSeen) { st.cutoff = null; }                       // first visit
 else if (now - st.lastSeen > GAP) { st.cutoff = st.lastSeen; } // a new visit: advance the baseline
-st.lastSeen = now; st.saved ||= []; st.pref ||= "vibe";
+st.lastSeen = now; st.saved ||= [];
+// Dashboard notifications (new picks from Lee are real; social ones marked EXAMPLE).
+if (!st.notifs) st.notifs = [
+  { id: "n1", kind: "pick", text: 'Lee shared a new pick: Simon Vuarambon - Grey Area', track: "trk_simon-vuarambon-grey-area", when: "Today", read: false },
+  { id: "n2", kind: "pick", text: 'New on Family Radar: 16BL & Jack Marcaux - Raygun', track: "trk_16bl-jack-marcaux-raygun", when: "Today", read: false },
+];
 
 // Family talk. Example comments (marked EXAMPLE) are seeded so the layout can be judged; anything you post,
 // edit, like or reply stays in this browser.
@@ -81,25 +86,38 @@ function layout() {
     newItems: st.cutoff != null ? rest.filter(isNew) : [], earlier: st.cutoff != null ? rest.filter((t) => !isNew(t)) : rest };
 }
 
-const view = new URLSearchParams(location.search).get("v") || "radar";
-chrome(view, { radar: "Family Radar", map: "Music Map", saved: "Saved" }[view] || "Family Radar");
+const qs = new URLSearchParams(location.search);
+let view = qs.get("v") || "radar"; if (view === "saved") view = "dashboard";
+chrome(view, { radar: "Family Radar", map: "Music Map", dashboard: "Dashboard" }[view] || "Family Radar");
+const unread = () => st.notifs.filter((n) => !n.read).length;
+setUnread(unread());
 const main = document.getElementById("main");
 wireListen(main);
-let filter = null, openId = null;
+let filter = null, openId = qs.get("open"), art = {};
 const saved = () => new Set(st.saved);
 
 function render() {
-  const opts = { pref: st.pref, saved: saved(), filter };
+  const opts = { art, saved: saved(), filter };
   const row = (t, extra = {}) => rowHtml(t, { ...opts, ...extra, open: t.id === openId, after: talk });
   if (view === "map") {
         main.innerHTML = gateHtml("The map is being drawn", "Ambient, High Pour Island and Minimal with Fries are the first places on it. Until then, every pick lives on the Radar.", "/test123fam", "Back to the Radar");
     return;
   }
-  if (view === "saved") {
-        const list = st.saved.map((id) => TRACKS.find((t) => t.id === id)).filter(Boolean);
-    main.innerHTML = list.length
-      ? `<section class="section"><p class="caught">Your private collection. Only you can see it.</p><ul class="rows">${list.map((t) => row(t)).join("")}</ul></section>`
-      : gateHtml("Nothing saved yet", "Tap Save on any Radar pick and it lands here.", "/test123fam", "Go to the Radar");
+  if (view === "dashboard") {
+    const list = st.saved.map((id) => TRACKS.find((t) => t.id === id)).filter(Boolean);
+    const mine = [];
+    for (const [tid, cs] of Object.entries(st.talk)) for (const c of cs) {
+      const tr = TRACKS.find((t) => t.id === tid);
+      if (c.mine) mine.push({ c, tr });
+      for (const r of c.replies || []) if (r.mine) mine.push({ c: r, tr });
+    }
+    const icon = (k) => k === "pick" ? ICON.radar : k === "like" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>' : ICON.bell;
+    const n = unread();
+    main.innerHTML = `<section class="dash-sec"><h2>Notifications ${n ? `<small>${n} new</small>` : ""}</h2>
+        ${st.notifs.length ? `<ul class="notes">${[...st.notifs].reverse().map((x) => `<li class="note-i${x.read ? "" : " unread"}"><span class="ic">${icon(x.kind)}</span><div><div class="nt">${esc(x.text)}${x.example ? ' <span class="ex">EXAMPLE</span>' : ""}</div><div class="nw">${esc(x.when)}</div></div>${x.track ? `<a class="go" href="/test123fam?open=${encodeURIComponent(x.track)}">Open →</a>` : ""}</li>`).join("")}</ul>` : '<p class="caught">All quiet.</p>'}</section>
+      <section class="dash-sec"><h2>Saved tracks ${list.length ? `<small>${list.length}</small>` : ""}</h2>${list.length ? `<ul class="rows">${list.map((t) => row(t)).join("")}</ul>` : '<p class="caught">Tap Save on any Radar pick and it lands here.</p>'}</section>
+      <section class="dash-sec"><h2>Your comments ${mine.length ? `<small>${mine.length}</small>` : ""}</h2>${mine.length ? `<ul class="mycmts">${mine.map(({ c, tr }) => `<li><div class="on">On ${esc(tr ? tr.artist.name + " - " + tr.title : "a post")} · ${esc(c.when)}${c.edited ? " · edited" : ""} · ♡ ${c.likes || 0}${c.replies?.length ? ` · ${c.replies.length} ${c.replies.length === 1 ? "reply" : "replies"}` : ""}</div><div>${esc(c.text)}</div></li>`).join("")}</ul>` : '<p class="caught">Comments you post on the Radar show up here.</p>'}</section>`;
+    st.notifs.forEach((x) => (x.read = true)); persist(); setUnread(0);
     return;
   }
   const { feature, newItems, earlier, firstVisit } = layout();
@@ -128,7 +146,7 @@ main.addEventListener("click", (e) => {
   const v = e.target.closest("[data-vibe]");
   if (v) { filter = filter === v.dataset.vibe ? null : v.dataset.vibe; openId = null; render(); window.scrollTo({ top: 0 }); return; }
   const a = e.target.closest("[data-art]");
-  if (a) { st.pref = a.dataset.art; persist(); render(); return; }
+  if (a) { art[a.dataset.card] = a.dataset.art; render(); return; }
   const s = e.target.closest("[data-save]");
   if (s) { const id = s.dataset.save; st.saved = st.saved.includes(id) ? st.saved.filter((x) => x !== id) : [id, ...st.saved]; persist(); render(); }
 });
@@ -138,7 +156,11 @@ main.addEventListener("submit", (e) => {
   const f = e.target.closest("form"); if (!f) return;
   const text = f.text?.value.trim(); e.preventDefault(); if (!text) return;
   const me = { name: "You", badge: "Founding Family", when: "just now", mine: true, likes: 0 };
-  if (f.dataset.talk) { (st.talk[f.dataset.talk] ||= []).push({ id: uid(), ...me, text, replies: [] }); }
+  if (f.dataset.talk) {
+    const mineC = { id: uid(), ...me, text, replies: [] };
+    (st.talk[f.dataset.talk] ||= []).push(mineC);
+    if (!st.notifs.some((x) => x.kind === "like")) { mineC.likes = 1; st.notifs.push({ id: uid(), kind: "like", text: "Joost liked your comment", track: f.dataset.talk, when: "just now", read: false, example: true }); setUnread(unread()); }
+  }
   else if (f.dataset.replyform) { const hit = findC(f.dataset.replyform); if (hit) (hit.c.replies ||= []).push({ id: uid(), ...me, text }); ui = {}; }
   else if (f.dataset.editform) { const hit = findC(f.dataset.editform); if (hit && hit.c.mine) { hit.c.text = text; hit.c.edited = true; } ui = {}; }
   persist(); render();
@@ -158,6 +180,8 @@ main.addEventListener("click", (e) => {
 document.getElementById("sim").onclick = () => { st.cutoff = new Date("2026-12-08T12:00:00Z").getTime(); persist(); openId = null; render(); window.scrollTo({ top: 0 }); };
 document.getElementById("reset").onclick = () => { try { localStorage.removeItem(K); } catch {} location.href = "/test123fam"; };
 render();
+if (openId) requestAnimationFrame(() => document.getElementById(`open-${openId}`)?.scrollIntoView({ block: "start" }));
+
 </script>
 </body>
 </html>

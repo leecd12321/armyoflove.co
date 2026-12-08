@@ -10,6 +10,8 @@ const ICON = {
   radar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19a10 10 0 0 1 14 0"/><path d="M8 16a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r="1.2"/></svg>',
   pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>',
   save: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+  dash: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
 };
 export { ICON };
 
@@ -18,9 +20,9 @@ export function chrome(page, title) {
   const cur = (p) => (p === page ? ' aria-current="page"' : "");
   document.getElementById("top").innerHTML = `
     <div class="brand"><a class="wordmark" href="/"><img src="/army-of-love-wordmark.png" alt="Army of Love" width="640" height="135"></a><span class="bar" aria-hidden="true"></span><h1 class="ptitle">${esc(title)}</h1></div>
-    <nav class="nav" aria-label="Family"><a href="/test123fam"${cur("radar")}>Radar</a><a href="/test123fam?v=map"${cur("map")}>${ICON.map}Music Map</a><a href="/test123fam?v=saved"${cur("saved")}>Saved</a></nav>`;
+    <nav class="nav" aria-label="Family"><a href="/test123fam"${cur("radar")}>Radar</a><a href="/test123fam?v=map"${cur("map")}>${ICON.map}Music Map</a><a href="/test123fam?v=dashboard" data-nav="dashboard"${cur("dashboard")}>Dashboard</a></nav>`;
   document.getElementById("tabs").innerHTML = `
-    <a href="/test123fam"${cur("radar")}>${ICON.radar}Radar</a><a href="/test123fam?v=map"${cur("map")}>${ICON.pin}Map</a><a href="/test123fam?v=saved"${cur("saved")}>${ICON.save}Saved</a>`;
+    <a href="/test123fam"${cur("radar")}>${ICON.radar}Radar</a><a href="/test123fam?v=map"${cur("map")}>${ICON.pin}Map</a><a href="/test123fam?v=dashboard" data-nav="dashboard"${cur("dashboard")}>${ICON.dash}Dashboard</a>`;
 }
 
 // Family talk: comments under a post (Family only; Lee turns them on per post).
@@ -55,6 +57,14 @@ export function commentsHtml(t, comments, ui = {}) {
   </section>`;
 }
 
+// Unread count on the Dashboard link (top nav and bottom tab).
+export function setUnread(n) {
+  document.querySelectorAll('[data-nav="dashboard"]').forEach((a) => {
+    a.querySelector(".dot")?.remove();
+    if (n > 0) a.insertAdjacentHTML("beforeend", `<span class="dot" aria-label="${n} new">${n > 9 ? "9+" : n}</span>`);
+  });
+}
+
 export const dates = (t) =>
   [t.releasedOn && `<span>Released ${fmt(t.releasedOn)}</span>`, `<span>Added ${fmt(t.addedAt)}</span>`]
     .filter(Boolean)
@@ -70,22 +80,25 @@ export function artFor(t, pref) {
 
 export const titleHtml = (t) => `<b>${esc(t.artist.name)}</b> - ${esc(t.title)}`;
 // Music-video credit style: artist, "track", label on their own lines.
+// Brief v3 (Dec 8): sharp serif, literal "Artist - Track" on one line (artist semibold, track regular), [Label] below.
 export const creditsHtml = (t, cls = "c") =>
-  `<span class="${cls}-artist">${esc(t.artist.name)}</span><span class="${cls}-track">“${esc(t.title)}”</span>${t.label?.name ? `<span class="${cls}-label">${esc(t.label.name)}</span>` : ""}`;
-export const labelHtml = (t) => (t.label?.name ? `[${esc(t.label.name)}]` : "");
+  `<span class="${cls}-artist">${esc(t.artist.name)}</span><span class="${cls}-dash"> - </span><span class="${cls}-track">${esc(t.title)}</span>`;
 const alt = (t) => `${t.artist.name} - ${t.title} artwork`;
+export const bracketLabel = (t) => (t.label?.name ? `[${esc(t.label.name)}]` : "");
 
-export function featureHtml(t, { pref, saved, filter }) {
-  const art = artFor(t, pref);
+// Artwork choice is local to each card (Vibe Art by default); pass art: { [trackId]: "vibe" | "original" }.
+export function featureHtml(t, { art: artOf = {}, saved, filter }) {
+  const art = artFor(t, artOf[t.id] || "vibe");
   const both = t.vibeArt && t.originalArt;
   return `
   <figure class="art">
-    <div class="frame">${art ? `<img src="${esc(art.src)}" alt="${esc(alt(t))}">` : `<div class="none">${glyph(t.primaryVibe)}</div>`}</div>
-    ${both ? `<div class="toggle"><div class="seg" role="group" aria-label="Artwork"><button type="button" data-art="vibe" aria-pressed="${art.kind === "vibe"}">Vibe Art</button><button type="button" data-art="original" aria-pressed="${art.kind === "original"}">Original Art</button></div></div>` : ""}
+    <div class="frame">${art ? `<img class="art-${art.kind}" src="${esc(art.src)}" alt="${esc(alt(t))}">` : `<div class="none">${glyph(t.primaryVibe)}</div>`}</div>
+    ${both ? `<div class="toggle"><div class="seg" role="group" aria-label="Artwork"><button type="button" data-art="vibe" data-card="${esc(t.id)}" aria-pressed="${art.kind === "vibe"}">Vibe Art</button><button type="button" data-art="original" data-card="${esc(t.id)}" aria-pressed="${art.kind === "original"}">Original Art</button></div></div>` : ""}
   </figure>
   <div class="card">
     ${t.isNew ? '<span class="new">NEW</span>' : ""}
-    <h2 class="credits">${creditsHtml(t)}</h2>
+    <h2 class="title">${creditsHtml(t)}</h2>
+    ${t.label?.name ? `<p class="label">${bracketLabel(t)}</p>` : ""}
     <p class="dates">${dates(t)}</p>
     ${t.note ? `<p class="note">${esc(t.note)}</p>` : ""}
     ${t.vibes.length ? `<div class="vibes" role="group" aria-label="Vibes: tap to see more like this">${t.vibes.map((v) => `<button type="button" class="vibe" data-vibe="${esc(v)}" aria-pressed="${filter === v}" aria-label="Show ${esc(vibeName(v))} tracks">${glyph(v)}<span>${esc(vibeName(v))}</span></button>`).join("")}</div>` : ""}
@@ -96,14 +109,14 @@ export function featureHtml(t, { pref, saved, filter }) {
   </div>`;
 }
 
-export function rowHtml(t, { pref, saved, filter, showNew, open, after }) {
+export function rowHtml(t, { art: artOf = {}, saved, filter, showNew, open, after }) {
   if (open) {
     return `<li class="row-open" id="open-${esc(t.id)}">
       <button type="button" class="closer" data-open="${esc(t.id)}" aria-expanded="true" aria-label="Close ${esc(t.artist.name)} - ${esc(t.title)}">Close <span aria-hidden="true">✕</span></button>
-      <article class="feature inrow">${featureHtml({ ...t, isNew: showNew }, { pref, saved, filter })}${after ? after(t) : ""}</article>
+      <article class="feature inrow">${featureHtml({ ...t, isNew: showNew }, { art: artOf, saved, filter })}${after ? after(t) : ""}</article>
     </li>`;
   }
-  const art = artFor(t, pref);
+  const art = artFor(t, "vibe");
   return `<li class="row">
     <button type="button" class="rowopen" data-open="${esc(t.id)}" aria-expanded="false" aria-label="Open ${esc(t.artist.name)} - ${esc(t.title)}">
       ${art ? `<img class="thumb" src="${esc(art.src)}" alt="" loading="lazy">` : `<span class="thumb"></span>`}
@@ -111,7 +124,8 @@ export function rowHtml(t, { pref, saved, filter, showNew, open, after }) {
     <div>
       ${showNew ? '<div class="new">NEW</div>' : ""}
       <button type="button" class="rowtext" data-open="${esc(t.id)}" aria-expanded="false">
-        ${creditsHtml(t, "r")}
+        <span class="r-title">${creditsHtml(t, "r")}</span>
+        ${t.label?.name ? `<span class="r-label">${bracketLabel(t)}</span>` : ""}
         <span class="d">${dates(t)}</span>
       </button>
       ${t.vibes.length ? `<div class="mini">${t.vibes.map((v) => `<button type="button" class="chip" data-vibe="${esc(v)}" aria-pressed="${filter === v}">${esc(vibeName(v))}</button>`).join("")}</div>` : ""}
