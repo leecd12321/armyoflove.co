@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>The Family Room (test) · Army of Love</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600;6..96,700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/test123fam/radar.css">
+<style>
+.room{max-width:760px;margin:0 auto;padding-top:26px}
+.status{border:1.5px solid var(--ink);border-radius:10px;background:var(--card);padding:18px 20px}
+.status .kicker{font-family:var(--sturdy);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.status h2{font-family:var(--sturdy);font-weight:700;font-size:clamp(24px,4vw,32px);line-height:1.15;margin:6px 0 4px;letter-spacing:-.01em}
+.status .sub{margin:0;color:var(--muted);font-size:15px}
+.count{font-family:var(--sharp);font-size:clamp(28px,6vw,40px);font-weight:600;margin:12px 0 0;letter-spacing:.02em}
+.live{width:10px;height:10px;border-radius:50%;background:var(--rust);box-shadow:0 0 0 0 rgba(185,72,26,.5);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(185,72,26,0)}100%{box-shadow:0 0 0 0 rgba(185,72,26,0)}}
+@media (prefers-reduced-motion:reduce){.live{animation:none}}
+.status.open{border-color:var(--rust)}
+.status.open .kicker{color:var(--rust-ink)}
+.here{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:var(--muted)}
+.here .stack{display:flex}
+.here .stack .av{width:30px;height:30px;font-size:11px;border:2px solid var(--card);margin-left:-8px}
+.here .stack .av:first-child{margin-left:0}
+.pin{margin-top:14px;border-left:3px solid var(--rust);background:#f7ecdc;padding:12px 14px;border-radius:0 8px 8px 0}
+.pin .pk{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rust-ink);font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.pin p{margin:4px 0 0;font-size:17px;font-family:var(--sturdy)}
+.msgs{list-style:none;margin:18px 0 0;padding:0}
+.msg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.msg .who{background:none;border:0;padding:0;font:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.msg .who:hover{color:var(--rust)}
+.msg .avb{background:none;border:0;padding:0;cursor:pointer;align-self:start}
+.msg p{margin:3px 0 0;font-size:16px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.msg p a{color:var(--rust-ink)}
+.msg.removed p{color:var(--muted);font-style:italic}
+.msg.sys{grid-template-columns:1fr;text-align:center;color:var(--muted);font-size:14px;border-bottom:0;padding:10px 0}
+.mcard{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:8px;padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--card);text-decoration:none;color:inherit;max-width:440px}
+.mcard img,.mcard .ph{width:56px;height:56px;border-radius:4px;object-fit:cover;background:#e6d3bd}
+.mcard .t{font-family:var(--sharp);font-weight:600;font-size:16px;line-height:1.2}
+.mcard .a{font-size:14px;color:var(--muted)}
+.mcard .src{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust-ink);font-weight:700;padding-right:4px}
+.mcard .nopick{font-size:12px;color:var(--muted)}
+.composer{position:sticky;bottom:0;background:var(--paper);padding:12px 0 14px;border-top:1px solid var(--rule-strong);margin-top:10px;z-index:5}
+.composer form{display:flex;gap:10px;align-items:flex-end}
+.composer textarea{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;min-height:46px;max-height:140px;resize:none}
+.composer textarea:focus-visible{outline:2px solid var(--rust);outline-offset:1px}
+.composer .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.closednote{text-align:center;color:var(--muted);font-size:15px;padding:16px 0;border-top:1px solid var(--rule-strong);margin-top:10px}
+.host{margin-top:26px;border:1px dashed var(--rust);border-radius:10px;padding:4px 16px}
+.host summary{cursor:pointer;font-family:var(--sturdy);font-weight:600;font-size:17px;padding:10px 0;min-height:44px;display:flex;align-items:center;gap:10px}
+.host .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 0 12px;border-top:1px solid var(--rule)}
+.host label{font-size:14px;color:var(--muted);width:100%}
+.host input{font:inherit;font-size:16px;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:9px 12px;min-height:44px;flex:1;min-width:200px;color:var(--ink)}
+.host .btn{font-size:15px;padding:8px 16px}
+.archive{margin-top:22px}
+.archive h3{font-family:var(--sturdy);font-size:20px;margin:0}
+.archive .sub{color:var(--muted);font-size:14px;margin:2px 0 0}
+dialog.prof{border:1.5px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);padding:22px;max-width:380px;width:calc(100% - 36px)}
+dialog.prof::backdrop{background:rgba(28,27,25,.35)}
+.prof .top2{display:flex;gap:14px;align-items:center}
+.prof .av{width:56px;height:56px;font-size:18px}
+.prof h3{font-family:var(--sturdy);font-size:24px;margin:0}
+.prof .bio{color:var(--muted);margin:2px 0 0;font-size:15px}
+.prof .picks{margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--rule);font-size:15px}
+.prof .picks b{font-family:var(--sharp)}
+.prof .acts{display:flex;gap:10px;margin-top:18px}
+.prof .fine{font-size:12px;color:var(--muted);margin:14px 0 0}
+.testbar{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);margin-top:40px;padding-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.testbar button{background:none;border:1px solid var(--rule);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:13px;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){.composer{bottom:calc(64px + env(safe-area-inset-bottom))}.room{padding-top:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top" id="top"></header>
+ <main class="room" id="room"></main>
+ <div class="room">
+  <div class="testbar">
+   <span>Test room: other members are simulated, and everything stays in this browser.</span>
+   <button type="button" id="t-soon">Open in 1 minute</button>
+   <button type="button" id="t-sim">Simulate members chatting</button>
+   <button type="button" id="t-reset">Reset test</button>
+  </div>
+ </div>
+</div>
+<nav class="tabs" id="tabs" aria-label="Family"></nav>
+<dialog class="prof" id="prof" aria-labelledby="prof-name"></dialog>
+
+<script type="module">
+import { chrome, esc } from "/test123fam/radar-ui.js";
+chrome("room", "The Family Room");
+
+// ---------- Test state (the real room keeps this in Supabase, Family only) ----------
+const K = "aol-test123fam-room";
+const ME = { id: "lee", name: "Lee", host: true };
+const PEOPLE = {
+  lee:   { name: "Lee", bio: "Host. Army of Love.", picks: ["Simon Vuarambon - Grey Area", "Martinou - Unfold"] },
+  doris: { name: "Doris", bio: "Founding Family.", picks: ["Leon Vynehall - Time", "Amtrac - Civilian World"] },
+  maya:  { name: "Maya R.", bio: "Sunrise sets and long walks.", picks: ["Amtrac - Love Always Had A Way"] },
+  tomas: { name: "Tomás", bio: "Deep Feeler on Tuesdays.", picks: [] },
+  kenji: { name: "Kenji", bio: "Bedrock lifer.", picks: ["16BL & Jack Marcaux - Raygun"] },
+};
+const KNOWN = { // link previews (on the real site the server fetches title and cover when a link is dropped)
+  "https://open.spotify.com/track/7edwVXemjnZR6UCovDi9g1": { t: "Grey Area", a: "Simon Vuarambon", img: "https://i.scdn.co/image/ab67616d0000b273acbff78a97ad37d02c63223e", src: "Spotify" },
+  "https://bedrockrecords.bandcamp.com/track/raygun": { t: "Raygun", a: "16BL & Jack Marcaux", img: "https://f4.bcbits.com/img/a2595134114_10.jpg", src: "Bandcamp" },
+  "https://open.spotify.com/track/0WQMOSYZwhhiAvxudHE27E": { t: "Unfold", a: "Martinou", img: null, src: "Spotify" },
+};
+
+// Next Sunday 7:00 pm Mexico City time (UTC-6, no daylight saving) = Monday 01:00 UTC.
+function nextSunday7pm() {
+  const now = new Date();
+  const mx = new Date(now.getTime() - 6 * 3600e3);            // clock reading in Mexico City
+  let add = (7 - mx.getUTCDay()) % 7;
+  let t = Date.UTC(mx.getUTCFullYear(), mx.getUTCMonth(), mx.getUTCDate() + add, 25, 0);
+  if (t + 3600e3 <= now.getTime()) t += 7 * 864e5;
+  return t;
+}
+const fresh = () => ({ mode: "auto", opensAt: nextSunday7pm(), mins: 60, session: "Sunday listening session",
+  pinned: "Share one track you'd play for the room.", msgs: [], follows: [], seq: 1, here: [] });
+let S = (() => { try { return { ...fresh(), ...JSON.parse(localStorage.getItem(K)) }; } catch { return fresh(); } })();
+const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch {} };
+
+const closesAt = () => S.opensAt + S.mins * 60e3;
+function state(now = Date.now()) {
+  if (S.mode === "open") return "open";
+  if (S.mode === "closed") return S.msgs.length ? "after" : "before";
+  if (now < S.opensAt) return "before";
+  if (now < closesAt()) return "open";
+  return "after";
+}
+const local = (t, o) => new Date(t).toLocaleString(undefined, o);
+const dayTime = (t) => local(t, { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const time = (t) => local(t, { hour: "numeric", minute: "2-digit" });
+const tz = () => local(Date.now(), { timeZoneName: "short" }).split(" ").pop();
+const initials = (n) => n.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+function countdown(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return d ? `${d}d ${h}h ${m}m` : h ? `${h}h ${m}m ${String(x).padStart(2, "0")}s` : `${m}m ${String(x).padStart(2, "0")}s`;
+}
+
+// ---------- Messages ----------
+const URL_RE = /(https?:\/\/[^\s<]+)/g;
+const isTrack = (u) => /open\.spotify\.com\/(track|album)\/|bandcamp\.com\/(track|album)\//.test(u);
+function cardFor(u) {
+  const k = KNOWN[u.split("?")[0]];
+  const src = k?.src || (u.includes("spotify") ? "Spotify" : "Bandcamp");
+  const guess = !k && u.includes("bandcamp.com") ? u.split("//")[1].split(".")[0] : "";
+  return `<a class="mcard" href="${esc(u)}" target="_blank" rel="noopener">
+    ${k?.img ? `<img src="${esc(k.img)}" alt="" loading="lazy">` : `<span class="ph" aria-hidden="true"></span>`}
+    <span><span class="t">${esc(k?.t || "Track link")}</span><br><span class="a">${esc(k?.a || guess || "Open to listen")}</span></span>
+    <span class="src">${src} ↗</span></a>`;
+}
+function body(text) {
+  const parts = text.split(URL_RE);
+  const html = parts.map((p, i) => i % 2 ? `<a href="${esc(p)}" target="_blank" rel="noopener">${esc(p.length > 42 ? p.slice(0, 40) + "…" : p)}</a>` : esc(p)).join("");
+  const cards = parts.filter((p, i) => i % 2 && isTrack(p)).map(cardFor).join("");
+  return `<p>${html}</p>${cards}`;
+}
+function msgHtml(m, live) {
+  if (m.sys) return `<li class="msg sys">${esc(m.text)}</li>`;
+  const p = PEOPLE[m.by] || { name: m.by };
+  const mine = m.by === ME.id;
+  return `<li class="msg${m.removed ? " removed" : ""}" id="m-${m.id}">
+    <button type="button" class="avb" data-prof="${esc(m.by)}" aria-label="Open ${esc(p.name)}'s profile"><span class="av" aria-hidden="true">${esc(initials(p.name))}</span></button>
+    <div>
+      <div class="cmeta"><button type="button" class="who" data-prof="${esc(m.by)}">${esc(p.name)}</button>${m.by === "lee" ? '<span class="seal">Host</span>' : ""}<span class="when">${esc(time(m.at))}</span></div>
+      ${m.removed ? `<p>Message removed${m.removed === "host" ? " by the host" : ""}.</p>` : body(m.text)}
+      ${live && !m.removed ? `<div class="cacts">${ME.host && !mine ? `<button type="button" class="cact" data-remove="${m.id}">Remove</button>` : ""}${mine ? `<button type="button" class="cact" data-delete="${m.id}">Delete</button>` : ""}</div>` : ""}
+    </div></li>`;
+}
+
+// ---------- Render ----------
+const room = document.getElementById("room");
+function hereHtml() {
+  const here = ["lee", ...S.here];
+  return `<div class="here"><span class="stack">${here.slice(0, 6).map((id) => `<span class="av" title="${esc(PEOPLE[id].name)}">${esc(initials(PEOPLE[id].name))}</span>`).join("")}</span>${here.length} here</div>`;
+}
+let lastState = null, lastCount = -1;
+function render(force) {
+  const st = state();
+  if (!force && st === lastState && st !== "before") return;
+  lastState = st;
+  const live = st === "open";
+  const pinned = S.pinned ? `<div class="pin"><div class="pk"><span>Pinned by Lee</span></div>${isTrack(S.pinned.trim()) ? cardFor(S.pinned.trim()) : `<p>${esc(S.pinned)}</p>`}</div>` : "";
+  let head;
+  if (st === "before") head = `<section class="status" aria-labelledby="st-h">
+      <div class="kicker">Next session · ${esc(S.session)}</div>
+      <h2 id="st-h">Opens ${esc(dayTime(S.opensAt))}</h2>
+      <p class="sub">Your time (${esc(tz())}) · open for ${S.mins} minutes</p>
+      <p class="count" id="count" aria-live="off">${countdown(S.opensAt - Date.now())}</p>${pinned}</section>`;
+  else if (live) head = `<section class="status open" aria-labelledby="st-h">
+      <div class="kicker"><span class="live" aria-hidden="true"></span>Open now</div>
+      <h2 id="st-h">${esc(S.session)}</h2>
+      <p class="sub">${S.mode === "open" ? "Opened by the host" : `Closes at ${esc(time(closesAt()))} your time`}</p>
+      ${hereHtml()}${pinned}</section>`;
+  else head = `<section class="status" aria-labelledby="st-h">
+      <div class="kicker">Room closed</div>
+      <h2 id="st-h">Thanks for coming, Family.</h2>
+      <p class="sub">The next session will be posted here. The chat from this one stays below to read.</p>${pinned}</section>`;
+
+  const list = S.msgs.length
+    ? `${st === "after" ? `<div class="archive"><h3>Archive · ${esc(S.session)}</h3><p class="sub">Read only</p></div>` : ""}<ol class="msgs" id="msgs" aria-live="polite">${S.msgs.map((m) => msgHtml(m, live)).join("")}</ol>`
+    : live ? `<ol class="msgs" id="msgs" aria-live="polite"><li class="msg sys">The room is open. Say hello, or drop a track for the room.</li></ol>` : "";
+
+  const foot = live
+    ? `<div class="composer"><form id="send"><label class="sr" for="say">Message the room</label>
+        <textarea id="say" rows="1" maxlength="500" placeholder="Say hi, or drop a track link…" required></textarea>
+        <button class="btn dark" type="submit">Send</button></form>
+        <p class="hint">Track links here are casual. They don't use your weekly picks.</p></div>`
+    : `<p class="closednote">${st === "before" ? "You can read the pinned note now. Chat opens when the session starts." : "Posting is closed."}</p>`;
+
+  const host = `<details class="host"${S.hostOpen ? " open" : ""} id="host"><summary>Host controls <span class="seal">Only you see this</span></summary>
+    <div class="row">${live
+      ? `<button class="btn" type="button" data-h="close">Close the room now</button>`
+      : `<button class="btn dark" type="button" data-h="open">Open the room now</button>`}
+      ${S.mode !== "auto" ? `<button class="btn ghost" type="button" data-h="auto">Back to schedule</button>` : ""}</div>
+    <form class="row" id="h-pin"><label for="pin-in">Pin a prompt or a track link</label><input id="pin-in" value="${esc(S.pinned || "")}" maxlength="200"><button class="btn" type="submit">Pin</button><button class="btn ghost" type="button" data-h="unpin">Unpin</button></form>
+    <form class="row" id="h-sched"><label for="when-in">Next session (your local time) and name</label>
+      <input id="when-in" type="datetime-local" required><input id="name-in" value="${esc(S.session)}" maxlength="60"><button class="btn" type="submit">Schedule</button></form>
+  </details>`;
+
+  room.innerHTML = head + list + foot + host;
+  const w = document.getElementById("when-in");
+  if (w) { const d = new Date(S.opensAt); w.value = new Date(d.getTime() - d.getTimezoneOffset() * 60e3).toISOString().slice(0, 16); }
+  lastCount = S.msgs.length;
+  if (live) scrollEnd();
+}
+function scrollEnd() { const l = document.getElementById("msgs"); if (l && l.lastElementChild) l.lastElementChild.scrollIntoView({ block: "nearest" }); }
+function addMsg(m) {
+  m.id = S.seq++; m.at = Date.now(); S.msgs.push(m); save();
+  const l = document.getElementById("msgs");
+  if (l && state() === "open") {
+    if (l.firstElementChild?.classList.contains("sys") && S.msgs.length === 1) l.innerHTML = "";
+    l.insertAdjacentHTML("beforeend", msgHtml(m, true)); scrollEnd();
+  } else render(true);
+}
+
+// ---------- Events ----------
+room.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (e.target.id === "send") {
+    const ta = document.getElementById("say"), text = ta.value.trim();
+    if (!text || state() !== "open") return;
+    addMsg({ by: ME.id, text }); ta.value = ""; ta.style.height = ""; ta.focus();
+  } else if (e.target.id === "h-pin") {
+    S.pinned = document.getElementById("pin-in").value.trim(); S.hostOpen = true; save(); render(true);
+  } else if (e.target.id === "h-sched") {
+    const v = document.getElementById("when-in").value; if (!v) return;
+    S.opensAt = new Date(v).getTime(); S.session = document.getElementById("name-in").value.trim() || "Family Room session";
+    S.mode = "auto"; S.msgs = []; S.here = []; S.hostOpen = true; save(); render(true);
+  }
+});
+room.addEventListener("keydown", (e) => {
+  if (e.target.id === "say" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); document.getElementById("send").requestSubmit(); }
+});
+room.addEventListener("input", (e) => { if (e.target.id === "say") { e.target.style.height = ""; e.target.style.height = Math.min(e.target.scrollHeight, 140) + "px"; } });
+room.addEventListener("toggle", (e) => { if (e.target.id === "host") { S.hostOpen = e.target.open; save(); } }, true);
+room.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.prof) return openProfile(b.dataset.prof);
+  if (b.dataset.remove || b.dataset.delete) {
+    const m = S.msgs.find((x) => x.id === +(b.dataset.remove || b.dataset.delete)); if (!m) return;
+    m.removed = b.dataset.remove ? "host" : "self"; save();
+    document.getElementById("m-" + m.id).outerHTML = msgHtml(m, true); return;
+  }
+  const h = b.dataset.h; if (!h) return;
+  S.hostOpen = true;
+  if (h === "open") { S.mode = "open"; if (!S.msgs.some((m) => m.sys)) S.msgs.push({ id: S.seq++, sys: true, at: Date.now(), text: "Lee opened the Family Room" }); }
+  if (h === "close") { S.mode = "closed"; stopSim(); S.here = []; S.msgs.push({ id: S.seq++, sys: true, at: Date.now(), text: "Lee closed the room. Thank you, Family." }); }
+  if (h === "auto") S.mode = "auto";
+  if (h === "unpin") S.pinned = "";
+  save(); render(true);
+});
+
+// Profile sheet (tapping a name). On the real site this is their profile page with their picks timeline.
+const dlg = document.getElementById("prof");
+function openProfile(id) {
+  const p = PEOPLE[id]; if (!p) return;
+  const me = id === ME.id, on = S.follows.includes(id);
+  dlg.innerHTML = `<div class="top2"><span class="av" aria-hidden="true">${esc(initials(p.name))}</span><div><h3 id="prof-name">${esc(p.name)}</h3><p class="bio">${esc(p.bio)}</p></div></div>
+    <div class="picks">${p.picks.length ? `Latest picks:<br>${p.picks.map((x) => `<b>${esc(x)}</b>`).join("<br>")}` : "No picks shared yet. Just listening for now."}</div>
+    <div class="acts">${me ? "" : `<button class="btn${on ? "" : " dark"}" type="button" id="fol" aria-pressed="${on}">${on ? "Following" : "Follow"}</button>`}
+      <button class="btn ghost" type="button" id="pclose">Close</button></div>
+    <p class="fine">Test preview. On the real site this opens ${me ? "your" : esc(p.name) + "'s"} full profile and timeline.</p>`;
+  dlg.showModal();
+  dlg.querySelector("#pclose").onclick = () => dlg.close();
+  const f = dlg.querySelector("#fol");
+  if (f) f.onclick = () => { S.follows = on ? S.follows.filter((x) => x !== id) : [...S.follows, id]; save(); openProfile(id); };
+}
+dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+// ---------- Simulated members ----------
+const SCRIPT = [
+  ["doris", "Hellooo Family 🙌 good to see everyone"],
+  ["maya", "Made it! Tea in hand, ready to listen"],
+  ["kenji", "This one's been on repeat all week https://bedrockrecords.bandcamp.com/track/raygun"],
+  ["tomas", "First time in here. Just going to listen for a bit 🙏"],
+  ["doris", "Lee that Grey Area pick is still my running fuel https://open.spotify.com/track/7edwVXemjnZR6UCovDi9g1"],
+  ["maya", "@Kenji that bassline!!"],
+  ["kenji", "Right?? Bedrock never misses"],
+  ["doris", "Dropping one for the room, smooth paper airplane vibes https://open.spotify.com/track/0WQMOSYZwhhiAvxudHE27E"],
+];
+let simT = null, simI = 0;
+function stopSim() { clearTimeout(simT); simT = null; }
+function step() {
+  if (state() !== "open" || simI >= SCRIPT.length) { stopSim(); return; }
+  const [by, text] = SCRIPT[simI++];
+  if (!S.here.includes(by)) { S.here.push(by); }
+  addMsg({ by, text });
+  const n = document.querySelector(".here"); if (n) n.outerHTML = hereHtml();
+  simT = setTimeout(step, 2600 + Math.random() * 2200);
+}
+document.getElementById("t-sim").onclick = () => {
+  if (state() !== "open") { S.mode = "open"; S.msgs.push({ id: S.seq++, sys: true, at: Date.now(), text: "Lee opened the Family Room" }); save(); render(true); }
+  if (simI >= SCRIPT.length) simI = 0;
+  if (!simT) step();
+};
+document.getElementById("t-soon").onclick = () => { stopSim(); simI = 0; S.mode = "auto"; S.opensAt = Date.now() + 60e3; S.msgs = []; S.here = []; save(); render(true); };
+document.getElementById("t-reset").onclick = () => { stopSim(); simI = 0; try { localStorage.removeItem(K); } catch {} S = fresh(); render(true); };
+
+// Tick: countdown, and open/close on schedule without a reload.
+render(true);
+setInterval(() => {
+  const st = state();
+  if (st !== lastState) {
+    if (st === "open" && S.mode === "auto" && !S.msgs.some((m) => m.sys)) { S.msgs.push({ id: S.seq++, sys: true, at: Date.now(), text: "The Family Room is open" }); save(); }
+    if (st === "after") { stopSim(); S.here = []; save(); }
+    render(true);
+  } else if (st === "before") { const c = document.getElementById("count"); if (c) c.textContent = countdown(S.opensAt - Date.now()); }
+}, 1000);
+</script>
+</body>
+</html>
