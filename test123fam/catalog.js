@@ -11,6 +11,11 @@ export const VIBES = [
   { id: "morning-walk", name: "Morning Walk" },
   { id: "downtempo", name: "Downtempo" },
   { id: "high-pour-cafe", name: "High Pour Café" },
+  // New badges (Dec 9). Emblems are placeholders until the artwork comes in.
+  { id: "good-cheese", name: "Good Cheese" },
+  { id: "inspirational", name: "Inspirational" },
+  { id: "love-filler", name: "Love Filler" },
+  { id: "emotional", name: "Emotional" },
 ];
 
 // Small line glyphs for the round vibe tags (24×24, drawn with currentColor).
@@ -23,6 +28,10 @@ export const GLYPHS = {
   "driving": '<path d="M5 20L13 5M10 20L18 5M15 20L21 9"/>',
   "morning-walk": '<path d="M3 15h18"/><path d="M8 15a4 4 0 0 1 8 0"/><path d="M11 21l1-6M13 21l-1-6"/>',
   "downtempo": '<ellipse cx="11" cy="12.5" rx="6" ry="4"/><circle cx="19" cy="11.5" r="1.6"/><path d="M7 16.5l-1.5 2M15 16.5l1.5 2M7 8.5l-1.5-2M15 8.5l1.5-2"/>',
+  "good-cheese": '<path d="M3 17l9-11 9 11z"/><circle cx="10" cy="14" r="1.3"/><circle cx="14.5" cy="12" r="1"/>',
+  "inspirational": '<path d="M12 3l2.2 5.4 5.8.4-4.4 3.8 1.4 5.6L12 15.2 7 18.2l1.4-5.6L4 8.8l5.8-.4z"/>',
+  "love-filler": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8.5 12.5h7"/>',
+  "emotional": '<path d="M12 4c3 4 6 7 6 10.5a6 6 0 0 1-12 0C6 11 9 8 12 4z"/>',
   "high-pour-cafe": '<path d="M6 8h11v4a5.5 5.5 0 0 1-11 0z"/><path d="M17 9.5h1.5a2 2 0 0 1 0 4H17"/><path d="M3 19h17"/>',
 };
 

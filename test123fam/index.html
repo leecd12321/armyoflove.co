@@ -11,6 +11,22 @@
 <style>
 .testbar{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);margin-top:40px;padding-top:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .testbar button{background:none;border:1px solid var(--rule);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:13px}
+.mc{padding:0!important}
+.mc-head{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:12px 0 4px;cursor:pointer;font:inherit;color:inherit}
+.mc-sign{flex:none;width:24px;height:24px;border:1px solid var(--rule);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--muted);margin-top:1px}
+.mc-head:hover .mc-sign{border-color:var(--ink);color:var(--ink)}
+.mc-main{display:flex;flex-direction:column;min-width:0;gap:2px}
+.mc-text{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc.is-open .mc-text{white-space:pre-line}
+.mc-body{margin-left:36px}
+.mc-reps{list-style:none;margin:6px 0 0;padding:0 0 0 12px;border-left:2px solid #e2cdb4}
+.mc-rep{padding:6px 0;font-size:14px}
+.mc-rep p{margin:2px 0 0;font-size:15px}
+.mc-visit{display:inline-block;margin:4px 0 12px 36px;font-size:14px;color:var(--rust-ink);min-height:32px;line-height:32px}
+.cmt.hl{animation:hl 2.4s ease-out}
+@keyframes hl{0%,40%{background:rgba(185,72,26,.14)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.cmt.hl{animation:none;background:rgba(185,72,26,.1)}}
+.mycmts li.mc-rep{border-bottom:0;padding:6px 0}
 </style>
 </head>
 <body>
@@ -40,6 +56,30 @@ const TRACKS = [
     links: [{ id: "spotify", name: "Spotify", url: "https://open.spotify.com/track/7edwVXemjnZR6UCovDi9g1" },
             { id: "bandcamp", name: "Bandcamp", url: "https://bedrockrecords.bandcamp.com/album/metro-grey-area" }],
     featured: true },
+  { id: "trk_martinou-unfold", artist: { id: "martinou", name: "Martinou" }, title: "Unfold",
+    label: { id: "mule-musiq", name: "Mule Musiq" }, releasedOn: "2026-07-17", addedAt: "2026-12-09T15:20:00Z",
+    vibes: ["emotional", "smooth"], primaryVibe: "emotional", vibeArt: null, originalArt: "https://i.scdn.co/image/ab67616d0000b27346422b8a21201839e49e25b2",
+    note: "Absolute soul music. I was astonished when I first listened. It's not even like I listened to it, I felt it.\n\nNice simple chopped up breaku groove underneath a smooth paper airplane ride to heaven. I mean, wow.\n\nI talk about her a lot, and that will continue. My Mom's spirit is such a big part of my life. She died when I was 22 years old. She was my main source of love and acceptance at the time. It left a wound that's shaped who I am. I'm grateful for that wound.\n\nIt also granted me an angel. Maybe not literally, but I have a reference point I feel connected to in the afterlife. I don't always feel it, but when I listen to this track, it takes me right there.\n\nA reminder that the human life is just what we know. There could be an endless dimensions of experience beyond this realm.\n\nAnd maybe not.\nMaybe this is it.\n\nHow amazing to be alive.\n\nThanks Martinou, for access to the perceived heavens.",
+    links: [{"id": "spotify", "name": "Spotify", "url": "https://open.spotify.com/track/0WQMOSYZwhhiAvxudHE27E"}, {"id": "bandcamp", "name": "Bandcamp", "url": "https://mulemusiq.bandcamp.com/album/ever-changing-ep"}],
+    featured: false },
+  { id: "trk_leon-vynehall-time", artist: { id: "leon-vynehall", name: "Leon Vynehall" }, title: "Time",
+    label: { id: "k7-records", name: "!K7 Records" }, releasedOn: "2014-06-13", addedAt: "2026-12-09T14:40:00Z",
+    vibes: ["emotional", "journey"], primaryVibe: "emotional", vibeArt: null, originalArt: "https://i.scdn.co/image/ab67616d0000b2732e4c5996559eb393977b279a",
+    note: "A deep feeler from the super talented Leon Vynehall.\n\nThis track is like a boat ride to visit my mom. It's almost as if I'm in a dream, knowing that I can only visit her soul for a brief visit before my boat has to return.\n\nWhat a beautiful voyage it is, often leaving me in tears. Not so much that I miss my mother, but more so in recognizing how precious life is. It comes, and it goes\u2026 yet we can spend so much of that precious time in a state of worry and lack of acceptance.\n\nA true tragedy, the human experience can be.\n\nBut it doesn't have to be that way.\n\nAnd part of the how I've found to appreciate my life with gratitude is to open up to the feelings of pain, sadness and loss. Don't be afraid to be afraid, it's okay to be scared. It's okay to feel hurt. Our constant clinging to the sense of safety keeps us from actually living fully.\n\nSongs like this help me invite in the sadness, with open arms.\n\nThank you Leon.",
+    links: [{"id": "spotify", "name": "Spotify", "url": "https://open.spotify.com/track/0mjNlS3A4gU5kUB6BdG11B"}, {"id": "bandcamp", "name": "Bandcamp", "url": "https://k7records.bandcamp.com/track/time"}],
+    featured: false },
+  { id: "trk_amtrac-love-always-had-a-way", artist: { id: "amtrac", name: "Amtrac" }, title: "Love Always Had A Way",
+    label: { id: "anjunadeep", name: "Anjunadeep" }, releasedOn: "2026-05-29", addedAt: "2026-12-09T14:10:00Z",
+    vibes: ["smooth", "inspirational", "love-filler", "emotional"], primaryVibe: "smooth", vibeArt: null, originalArt: "https://i.scdn.co/image/ab67616d0000b27300fb510127df15602ef0c7a5",
+    note: "Likely in my top 3 most played tracks this year. This is how I discovered Amtrac. I couldn't believe the depth in the sounds. It reminded me of when I first discovered Ben Bohmer back in the day.\n\nThis track was originally feature on \"Anjunadeep (I forget the mixtape) and it stuck to my soul immediately. It's very rare these days that I play a track over and over, and it happened here. It actually happened with another Amtrac track which we'll highlight in a couple weeks.\n\nThe dude is good.\n\nThis one just gets me in such a nice easy groove with my body and also fills my heart with hope. I love artists that take the sound a little bit deep, even slightly dark, and then blast light into the tunnel.\n\nAs someone who dislikes vocals 86% of the time, I love the vocal feature in this track.\n\nTake it for a ride.\nFeel it in your heart.\nSending you big hugs.\nLove Always Had A Way.\n\n-Lee",
+    links: [{"id": "spotify", "name": "Spotify", "url": "https://open.spotify.com/track/2Dfre2kVDEG0Wm6oKNxrb9"}, {"id": "web", "name": "Anjunabeats", "url": "https://music.anjunabeats.com/release/580606-amtrac-civilian-world-ep"}],
+    featured: false },
+  { id: "trk_amtrac-civilian-world", artist: { id: "amtrac", name: "Amtrac" }, title: "Civilian World",
+    label: { id: "anjunadeep", name: "Anjunadeep" }, releasedOn: "2026-05-29", addedAt: "2026-12-09T13:30:00Z",
+    vibes: ["good-cheese", "groover"], primaryVibe: "good-cheese", vibeArt: null, originalArt: "https://i.scdn.co/image/ab67616d0000b27300fb510127df15602ef0c7a5",
+    note: "The production quality on this is outstanding. Not sure if that's Amtrac or wherever masters his tracks but this one just comes through so crisp and clean.\n\nThis is a feel good track that reminds me to smile, even if times are hard. Not only do I have my own struggles, I'm very sensitive to how others are feeling. I tend to carry a lot of heavy emotions and sadness and tracks like this help me lighten the load a bit.\n\nMedicine indeed.\n\nAmtrac is currently my 'good cheese' king. Sometimes the tracks are slightly cheesy AND they're good. I love me some good cheese.",
+    links: [{"id": "spotify", "name": "Spotify", "url": "https://open.spotify.com/track/07dRts3sFcs7EwDkixkd17"}, {"id": "web", "name": "Anjunabeats", "url": "https://music.anjunabeats.com/release/580606-amtrac-civilian-world-ep"}],
+    featured: false },
   { id: "trk_16bl-jack-marcaux-raygun", artist: { id: "16bl", name: "16BL & Jack Marcaux" }, title: "Raygun",
     label: { id: "bedrock-records", name: "Bedrock Records" }, releasedOn: "2026-12-04", addedAt: "2026-12-08T14:50:00Z",
     vibes: [], primaryVibe: null, vibeArt: null, originalArt: "https://f4.bcbits.com/img/a2595134114_10.jpg", note: null,
@@ -95,6 +135,7 @@ setUnread(unread());
 const main = document.getElementById("main");
 wireListen(main);
 let filter = null, openId = qs.get("open"), art = {};
+const openC = new Set(); // dashboard: which of your comments are expanded
 const saved = () => new Set(st.saved);
 
 function render() {
@@ -114,7 +155,21 @@ function render() {
     main.innerHTML = `<section class="dash-sec"><h2>Notifications ${n ? `<small>${n} new</small>` : ""}</h2>
         ${st.notifs.length ? `<ul class="notes">${[...st.notifs].reverse().map((x) => `<li class="note-i${x.read ? "" : " unread"}"><span class="ic">${icon(x.kind)}</span><div><div class="nt">${esc(x.text)}${x.example ? ' <span class="ex">EXAMPLE</span>' : ""}</div><div class="nw">${esc(x.when)}</div></div>${x.track ? `<a class="go" href="/test123fam?open=${encodeURIComponent(x.track)}">Open →</a>` : ""}</li>`).join("")}</ul>` : '<p class="caught">All quiet.</p>'}</section>
       <section class="dash-sec"><h2>Saved tracks ${list.length ? `<small>${list.length}</small>` : ""}</h2>${list.length ? `<ul class="rows">${list.map((t) => row(t)).join("")}</ul>` : '<p class="caught">Tap Save on any Radar pick and it lands here.</p>'}</section>
-      <section class="dash-sec"><h2>Your comments ${mine.length ? `<small>${mine.length}</small>` : ""}</h2>${mine.length ? `<ul class="mycmts">${mine.map(({ c, tr }) => `<li><div class="on">On ${esc(tr ? tr.artist.name + " - " + tr.title : "a post")} · ${esc(c.when)}${c.edited ? " · edited" : ""} · ♡ ${c.likes || 0}${c.replies?.length ? ` · ${c.replies.length} ${c.replies.length === 1 ? "reply" : "replies"}` : ""}</div><div>${esc(c.text)}</div></li>`).join("")}</ul>` : '<p class="caught">Comments you post on the Radar show up here.</p>'}</section>`;
+      <section class="dash-sec"><h2>Your comments ${mine.length ? `<small>${mine.length}</small>` : ""}</h2>${mine.length ? `<ul class="mycmts">${mine.map(({ c, tr }) => {
+        const open = openC.has(c.id), n = (c.replies || []).length;
+        const href = `/test123fam?open=${encodeURIComponent(tr ? tr.id : "")}&c=${encodeURIComponent(c.id)}#cmt-${encodeURIComponent(c.id)}`;
+        const reps = (list, d = 0) => list.map((r) => `<li class="mc-rep" style="margin-left:${Math.min(d, 3) * 14}px"><b>${esc(r.name)}</b> <span class="when">${esc(r.when)}</span><p>${esc(r.text)}</p></li>${reps(r.replies || [], d + 1)}`).join("");
+        return `<li class="mc${open ? " is-open" : ""}">
+          <button type="button" class="mc-head" data-mc="${esc(c.id)}" aria-expanded="${open}" aria-controls="mc-${esc(c.id)}">
+            <span class="mc-sign" aria-hidden="true">${open ? "−" : "+"}</span>
+            <span class="mc-main"><span class="on">On ${esc(tr ? tr.artist.name + " - " + tr.title : "a post")} · ${esc(c.when)}${c.edited ? " · edited" : ""} · ♡ ${c.likes || 0}${n ? ` · ${n} ${n === 1 ? "reply" : "replies"}` : ""}</span>
+            <span class="mc-text">${esc(c.text)}</span></span>
+          </button>
+          <div class="mc-body" id="mc-${esc(c.id)}"${open ? "" : " hidden"}>
+            ${n ? `<ul class="mc-reps">${reps(c.replies)}</ul>` : '<p class="caught" style="margin:6px 0 0">No replies yet.</p>'}
+          </div>
+          <a class="mc-visit" href="${href}">Visit comment →</a>
+        </li>`; }).join("")}</ul>` : '<p class="caught">Comments you post on the Radar show up here.</p>'}</section>`;
     st.notifs.forEach((x) => (x.read = true)); persist(); setUnread(0);
     return;
   }
@@ -133,6 +188,8 @@ function render() {
 }
 
 main.addEventListener("click", (e) => {
+  const mc = e.target.closest("[data-mc]");
+  if (mc) { const id = mc.dataset.mc; openC.has(id) ? openC.delete(id) : openC.add(id); render(); focusAfter(`[data-mc="${id}"]`); return; }
   const o = e.target.closest("[data-open]");
   if (o) {
     const id = o.dataset.open; openId = openId === id ? null : id; render();
@@ -179,8 +236,16 @@ main.addEventListener("click", (e) => {
 
 document.getElementById("sim").onclick = () => { st.cutoff = new Date("2026-12-08T12:00:00Z").getTime(); persist(); openId = null; render(); window.scrollTo({ top: 0 }); };
 document.getElementById("reset").onclick = () => { try { localStorage.removeItem(K); } catch {} location.href = "/test123fam"; };
+const goC = qs.get("c");
+if (goC) { // "Visit comment": open every collapsed thread above it, then highlight it
+  const path = [];
+  const find = (list, trail) => { for (const c of list) { if (c.id === goC) { path.push(...trail); return true; } if (find(c.replies || [], [...trail, c.id])) return true; } return false; };
+  for (const cs of Object.values(st.talk)) if (find(cs, [])) break;
+  if (st.collapsed) path.forEach((id) => { st.collapsed[id] = false; }); persist();
+}
 render();
-if (openId) requestAnimationFrame(() => document.getElementById(`open-${openId}`)?.scrollIntoView({ block: "start" }));
+if (goC) requestAnimationFrame(() => { const el = document.getElementById(`cmt-${goC}`); if (el) { el.classList.add("hl"); el.scrollIntoView({ block: "center" }); } });
+else if (openId) requestAnimationFrame(() => document.getElementById(`open-${openId}`)?.scrollIntoView({ block: "start" }));
 
 </script>
 </body>
