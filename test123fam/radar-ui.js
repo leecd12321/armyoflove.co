@@ -11,6 +11,7 @@ const ICON = {
   pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>',
   save: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
   dash: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg>',
+  room: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
   bell: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
 };
 export { ICON };
@@ -20,9 +21,9 @@ export function chrome(page, title) {
   const cur = (p) => (p === page ? ' aria-current="page"' : "");
   document.getElementById("top").innerHTML = `
     <div class="brand"><a class="wordmark" href="/"><img src="/army-of-love-wordmark.png" alt="Army of Love" width="640" height="135"></a><span class="bar" aria-hidden="true"></span><h1 class="ptitle">${esc(title)}</h1></div>
-    <nav class="nav" aria-label="Family"><a href="/test123fam"${cur("radar")}>Radar</a><a href="/test123fam?v=map"${cur("map")}>${ICON.map}Music Map</a><a href="/test123fam?v=dashboard" data-nav="dashboard"${cur("dashboard")}>Dashboard</a></nav>`;
+    <nav class="nav" aria-label="Family"><a href="/test123fam"${cur("radar")}>Radar</a><a href="/test123fam?v=map"${cur("map")}>${ICON.map}Music Map</a><a href="/test123fam/room"${cur("room")}>${ICON.room}Family Room</a><a href="/test123fam?v=dashboard" data-nav="dashboard"${cur("dashboard")}>Dashboard</a></nav>`;
   document.getElementById("tabs").innerHTML = `
-    <a href="/test123fam"${cur("radar")}>${ICON.radar}Radar</a><a href="/test123fam?v=map"${cur("map")}>${ICON.pin}Map</a><a href="/test123fam?v=dashboard" data-nav="dashboard"${cur("dashboard")}>${ICON.dash}Dashboard</a>`;
+    <a href="/test123fam"${cur("radar")}>${ICON.radar}Radar</a><a href="/test123fam?v=map"${cur("map")}>${ICON.pin}Map</a><a href="/test123fam/room"${cur("room")}>${ICON.room}Room</a><a href="/test123fam?v=dashboard" data-nav="dashboard"${cur("dashboard")}>${ICON.dash}Dashboard</a>`;
 }
 
 // Family talk: comments under a post (Family only; Lee turns them on per post).
