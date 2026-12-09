@@ -256,3 +256,27 @@ main>.feature:first-child,main>.filterbar:first-child{padding-top:28px}
 .thread.flat .tline{display:none}
 .thread-toggle{font-weight:500;color:var(--rust-ink);margin-left:-8px}
 .thread-toggle .tsign{display:inline-flex;width:16px;height:16px;border:1px solid currentColor;border-radius:3px;align-items:center;justify-content:center;font-size:12px;line-height:1;margin-right:2px}
+
+/* Dec 9: replies open by default; Hide/Show lives on the parent's action row */
+.thread-toggle{font-weight:500;color:var(--rust-ink);margin-left:0}
+@media (max-width:760px){
+  .thread .replies{padding-left:10px}
+  .tline{width:12px;margin-left:-5px}
+  .tline::before{left:5px;width:1px}
+  .cmt.reply{grid-template-columns:28px minmax(0,1fr);gap:8px}
+  .cmt.reply .av{width:28px;height:28px;font-size:11px}
+  .cacts{flex-wrap:wrap}
+}
+
+/* ===== Track-card typography (Dec 9): titles from Option 04, label and body from Option 02 ===== */
+:root{--t-title:"DM Serif Text",Georgia,serif;--t-label:"Newsreader",Georgia,serif;--t-body:"Instrument Sans","Helvetica Neue",Arial,sans-serif}
+.card .title{font-family:var(--t-title);font-weight:400;font-size:clamp(28px,3.2vw,38px);line-height:1.12;letter-spacing:-.005em}
+.card .title .c-artist,.card .title .c-dash,.card .title .c-track{font-weight:400}
+.card .label{font-family:var(--t-label);font-weight:400;font-size:clamp(16px,1.6vw,18px);color:var(--muted);margin:6px 0 0}
+.card .dates{font-family:var(--t-body);font-size:13px;letter-spacing:.01em;color:var(--muted);margin-top:10px}
+.card .note{font-family:var(--t-body);font-weight:400;font-size:17px;line-height:1.7}
+.r-title{font-family:var(--t-title);font-weight:400;font-size:20px;line-height:1.2}
+.r-title .r-artist,.r-title .r-dash,.r-title .r-track{font-weight:400}
+.r-label{font-family:var(--t-label);font-weight:400;font-size:14px;color:var(--muted)}
+.rowtext .d,.row .d{font-family:var(--t-body);font-size:12.5px;color:var(--muted)}
+@media (max-width:760px){.card .title{font-size:28px}.card .note{font-size:16px;line-height:1.7}}

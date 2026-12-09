@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Family Radar (test) · Army of Love</title>
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600;6..96,700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600;6..96,700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;700&family=DM+Serif+Text&family=Newsreader:opsz,wght@6..72,400&family=Instrument+Sans:wght@400;500&display=swap">
 <link rel="stylesheet" href="/test123fam/radar.css">
 <style>
 .testbar{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);margin-top:40px;padding-top:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
@@ -222,7 +222,12 @@ main.addEventListener("submit", (e) => {
 });
 main.addEventListener("click", (e) => {
   const col = e.target.closest("[data-collapse]");
-  if (col) { const id = col.dataset.collapse; (st.collapsed ||= {})[id] = !st.collapsed[id]; persist(); render(); focusAfter(`[data-collapse="${id}"].thread-toggle`); return; }
+  if (col) { // expand/collapse in place: keep the parent comment where it was on screen
+    const id = col.dataset.collapse, anchor = document.getElementById(`cmt-${id}`), before = anchor ? anchor.getBoundingClientRect().top : 0;
+    (st.collapsed ||= {})[id] = !st.collapsed[id]; persist(); render();
+    const after = document.getElementById(`cmt-${id}`);
+    if (after) window.scrollBy(0, after.getBoundingClientRect().top - before);
+    focusAfter(`[data-collapse="${id}"].thread-toggle`); return; }
   const like = e.target.closest("[data-like]");
   if (like) { const hit = findC(like.dataset.like); if (hit) { hit.c.liked = !hit.c.liked; hit.c.likes = (hit.c.likes || 0) + (hit.c.liked ? 1 : -1); persist(); render(); focusAfter(`[data-like="${like.dataset.like}"]`); } return; }
   const rep = e.target.closest("[data-reply]");

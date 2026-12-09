@@ -45,18 +45,15 @@ function commentHtml(c, ui, depth = 0) {
         <button type="button" class="cact heart" data-like="${esc(c.id)}" aria-pressed="${!!c.liked}" aria-label="${c.liked ? "Unlike" : "Like"} comment by ${esc(c.name)}">${HEART}<span>${c.likes || ""}</span></button>
         <button type="button" class="cact" data-reply="${esc(c.id)}" aria-expanded="${ui.replying === c.id}">Reply</button>
         ${c.mine ? `<button type="button" class="cact" data-edit="${esc(c.id)}">Edit</button><button type="button" class="cact" data-del="${esc(c.id)}">Delete</button>` : ""}
+        ${kids.length ? (() => { const shut = !!(ui.collapsed && ui.collapsed[c.id]), n = countAll(kids);
+          return `<button type="button" class="cact thread-toggle" data-collapse="${esc(c.id)}" aria-expanded="${!shut}" aria-controls="th-${esc(c.id)}">${shut ? "Show" : "Hide"} ${n === 1 ? "reply" : `${n} replies`}</button>`; })() : ""}
       </div>`}
       ${ui.replying === c.id ? `<form class="talk-form replyform" data-replyform="${esc(c.id)}"><label class="sr" for="r-${esc(c.id)}">Reply to ${esc(c.name)}</label><textarea id="r-${esc(c.id)}" name="text" rows="2" maxlength="600" required placeholder="Reply to ${esc(c.name)}…"></textarea><div class="fbtns"><button class="btn" type="submit">Reply</button><button class="btn ghost" type="button" data-cancel>Cancel</button></div></form>` : ""}
-      ${kids.length ? (() => {
-        const shut = !!(ui.collapsed && ui.collapsed[c.id]);
-        const n = countAll(kids);
-        const label = `${shut ? "Show" : "Hide"} ${n} ${n === 1 ? "reply" : "replies"}`;
-        return `<button type="button" class="cact thread-toggle" data-collapse="${esc(c.id)}" aria-expanded="${!shut}" aria-controls="th-${esc(c.id)}"><span class="tsign" aria-hidden="true">${shut ? "+" : "−"}</span>${label}</button>
-        <div class="thread${depth + 1 > MAX_INDENT ? " flat" : ""}" id="th-${esc(c.id)}"${shut ? " hidden" : ""}>
+      ${kids.length ? (() => { const shut = !!(ui.collapsed && ui.collapsed[c.id]);
+        return `<div class="thread${depth + 1 > MAX_INDENT ? " flat" : ""}" id="th-${esc(c.id)}"${shut ? " hidden" : ""}>
           <button type="button" class="tline" data-collapse="${esc(c.id)}" aria-label="Hide replies to ${esc(c.name)}" tabindex="-1"></button>
           <ol class="replies">${kids.map((r) => commentHtml(r, ui, depth + 1)).join("")}</ol>
-        </div>`;
-      })() : ""}
+        </div>`; })() : ""}
     </div></li>`;
 }
 const countAll = (list) => list.reduce((a, c) => a + 1 + countAll(c.replies || []), 0);
