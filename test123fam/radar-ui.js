@@ -97,8 +97,8 @@ export const bracketLabel = (t) => (t.label?.name ? `[${esc(t.label.name)}]` : "
 
 // Artwork choice is local to each card (Vibe Art by default); pass art: { [trackId]: "vibe" | "original" }.
 export function featureHtml(t, { art: artOf = {}, saved, filter }) {
-  const art = artFor(t, artOf[t.id] || "vibe");
-  const both = t.vibeArt && t.originalArt;
+  const art = artFor(t, "original"); // Dec 9: original release artwork only; badges sit beside it in the card
+  const both = false;
   return `
   <figure class="art">
     <div class="frame">${art ? `<img class="art-${art.kind}" src="${esc(art.src)}" alt="${esc(alt(t))}">` : `<div class="none">${glyph(t.primaryVibe)}</div>`}</div>
@@ -109,8 +109,8 @@ export function featureHtml(t, { art: artOf = {}, saved, filter }) {
     <h2 class="title">${creditsHtml(t)}</h2>
     ${t.label?.name ? `<p class="label">${bracketLabel(t)}</p>` : ""}
     <p class="dates">${dates(t)}</p>
-    ${t.note ? `<p class="note">${esc(t.note)}</p>` : ""}
     ${t.vibes.length ? `<div class="vibes" role="group" aria-label="Vibes: tap to see more like this">${t.vibes.map((v) => `<button type="button" class="vibe" data-vibe="${esc(v)}" aria-pressed="${filter === v}" aria-label="Show ${esc(vibeName(v))} tracks">${glyph(v)}<span>${esc(vibeName(v))}</span></button>`).join("")}</div>` : ""}
+    ${t.note ? `<p class="note">${esc(t.note)}</p>` : ""}
     ${listenHtml(t)}
     <div class="actions">
       <button type="button" class="btn" data-save="${esc(t.id)}" aria-pressed="${saved.has(t.id)}">${saved.has(t.id) ? "Saved" : "Save"}</button>
@@ -125,7 +125,7 @@ export function rowHtml(t, { art: artOf = {}, saved, filter, showNew, open, afte
       <article class="feature inrow">${featureHtml({ ...t, isNew: showNew }, { art: artOf, saved, filter })}${after ? after(t) : ""}</article>
     </li>`;
   }
-  const art = artFor(t, "vibe");
+  const art = artFor(t, "original");
   return `<li class="row">
     <button type="button" class="rowopen" data-open="${esc(t.id)}" aria-expanded="false" aria-label="Open ${esc(t.artist.name)} - ${esc(t.title)}">
       ${art ? `<img class="thumb" src="${esc(art.src)}" alt="" loading="lazy">` : `<span class="thumb"></span>`}
